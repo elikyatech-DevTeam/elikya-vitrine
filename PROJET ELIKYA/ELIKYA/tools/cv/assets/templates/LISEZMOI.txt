@@ -1,0 +1,1 @@
+Les modèles de CV sont définis dans app.js (tableau TPL) et le style dans style.css (section CV).

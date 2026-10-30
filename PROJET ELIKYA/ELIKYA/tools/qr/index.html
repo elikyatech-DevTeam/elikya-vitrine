@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELIKYA QR — Générateur de QR codes</title>
+<meta name="description" content="Générez, personnalisez et téléchargez vos QR codes simplement.">
+<meta name="theme-color" content="#09090F">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="ELIKYA QR — accueil">
+    <img src="assets/logo.svg" alt="" width="40" height="40">
+    <span class="brand-name">ELIKYA <b>QR</b></span>
+  </a>
+  <a id="toolsLink" class="tools-link" href="#" hidden>Tous les outils ELIKYA</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Créez votre QR code en quelques secondes</h1>
+    <p>Générez, personnalisez et téléchargez vos QR codes simplement.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="t-create">
+      <h2 id="t-create">Création</h2>
+      <div id="typeTabs" class="tabs" role="tablist" aria-label="Type de QR code"></div>
+      <div id="dynForm" class="form"></div>
+
+      <h3>Personnalisation</h3>
+      <div class="opts">
+        <label>Taille : <output id="sizeVal">320</output> px
+          <input type="range" id="size" min="128" max="1024" step="16" value="320"></label>
+        <label>Marge : <output id="marginVal">4</output> modules
+          <input type="range" id="margin" min="0" max="10" step="1" value="4"></label>
+        <label>Correction d’erreur
+          <select id="ecl">
+            <option value="L">L — 7 %</option>
+            <option value="M" selected>M — 15 %</option>
+            <option value="Q">Q — 25 %</option>
+            <option value="H">H — 30 %</option>
+          </select></label>
+        <div class="color">
+          <span>Couleur des modules</span>
+          <div class="swatches" id="fgSw"></div>
+          <input type="color" id="fg" value="#09090f" aria-label="Couleur des modules">
+        </div>
+        <div class="color">
+          <span>Couleur de l’arrière-plan</span>
+          <div class="swatches" id="bgSw"></div>
+          <input type="color" id="bg" value="#ffffff" aria-label="Couleur de l’arrière-plan">
+        </div>
+      </div>
+      <p id="notice" class="notice" role="status"></p>
+      <div class="row">
+        <button id="btnGen" class="btn primary" type="button">Générer le QR code</button>
+        <button id="btnReset" class="btn" type="button">Rétablir les paramètres</button>
+      </div>
+    </section>
+
+    <section class="card" id="previewCard" aria-labelledby="t-prev">
+      <h2 id="t-prev">Aperçu</h2>
+      <div class="preview">
+        <canvas id="qrCanvas" hidden role="img" aria-label="QR code généré"></canvas>
+        <p id="status" class="status hint" role="status">Saisissez le contenu pour afficher l’aperçu.</p>
+      </div>
+      <p class="meta"><b id="metaType"></b> <span id="metaDesc"></span></p>
+      <div class="row actions">
+        <button id="btnPng" class="btn" type="button" disabled>PNG</button>
+        <button id="btnSvg" class="btn" type="button" disabled>SVG</button>
+        <button id="btnShare" class="btn" type="button" disabled>Partager</button>
+        <button id="btnPrint" class="btn" type="button" disabled>Imprimer</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card history" aria-labelledby="t-hist">
+    <div class="row between">
+      <h2 id="t-hist">Historique</h2>
+      <button id="btnClear" class="btn danger" type="button">Tout effacer</button>
+    </div>
+    <p class="small">Enregistré uniquement dans ce navigateur (20 éléments max). Les mots de passe Wi-Fi ne sont jamais conservés.</p>
+    <p id="histEmpty" class="empty">Aucun QR code dans l’historique. Cliquez sur « Générer le QR code » pour en ajouter un.</p>
+    <ul id="histList" class="hist-list"></ul>
+  </section>
+</main>
+
+<footer>© ELIKYA — La technologie au service de vos ambitions.</footer>
+<script src="app.js"></script>
+</body>
+</html>

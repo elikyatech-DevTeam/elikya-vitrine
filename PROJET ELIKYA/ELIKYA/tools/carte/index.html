@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELIKYA CARTE — Générateur de cartes personnalisées</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home" data-page="home"><img src="assets/logo.svg" alt="" width="34" height="34"><span>ELIKYA <b>CARTE</b></span></a>
+  <nav id="nav">
+    <button data-page="home">Accueil</button>
+    <button data-page="gallery">Modèles</button>
+    <button data-page="editor">Éditeur</button>
+    <button data-page="mine">Mes créations</button>
+    <button data-page="about">À propos</button>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="page">
+  <div class="hero">
+    <img src="assets/logo.svg" alt="Logo ELIKYA" width="84" height="84">
+    <h1>ELIKYA CARTE</h1>
+    <p class="lead">Créez, personnalisez et téléchargez vos cartes en quelques minutes, directement dans votre navigateur.</p>
+    <p class="slogan">La technologie au service de vos ambitions.</p>
+    <button class="btn primary big" id="cta">Créer une carte</button>
+  </div>
+  <div class="row3" id="homePrev"></div>
+  <ul class="feat">
+    <li><b>8 types de cartes</b>Visite, étudiant, membre, fidélité, professionnelle, maquettes fictives et carte libre.</li>
+    <li><b>Recto et verso</b>Chaque face a son propre contenu, avec un retournement 3D.</li>
+    <li><b>12 modèles</b>Du minimaliste au luxe noir et or, tous modifiables.</li>
+    <li><b>Export net</b>PNG, PDF recto-verso et impression, en 300 dpi.</li>
+    <li><b>Projets locaux</b>Vos créations restent sur cet appareil, sans compte.</li>
+  </ul>
+</section>
+
+<section id="gallery" class="page" hidden>
+  <h2>Galerie des modèles</h2>
+  <p class="muted">Choisissez un modèle, puis personnalisez-le dans l'éditeur.</p>
+  <div class="grid" id="galGrid"></div>
+</section>
+
+<section id="editor" class="page" hidden>
+  <div class="ed">
+    <form id="form" class="panel" autocomplete="off" onsubmit="return false">
+      <h2>Personnalisation</h2>
+      <label>Type de carte<select id="type" data-k="type"></select></label>
+      <label>Modèle<select id="tpl"></select></label>
+      <p class="note" id="fakeNote" hidden>Maquette fictive : elle porte un filigrane et ne reproduit aucun document officiel.</p>
+      <fieldset><legend>Contenu</legend>
+        <div id="fields"></div>
+        <label>Texte du recto (slogan, mention)<input type="text" maxlength="80" data-f="custom"></label>
+        <label>Texte du verso<textarea rows="3" maxlength="200" data-f="back"></textarea></label>
+        <p class="warn" id="warn" role="status"></p>
+      </fieldset>
+      <fieldset><legend>Images</legend>
+        <label>Photo de profil<input type="file" id="photoIn" accept="image/png,image/jpeg,image/webp"></label>
+        <label>Logo<input type="file" id="logoIn" accept="image/png,image/jpeg,image/webp"></label>
+        <div class="inline"><button type="button" class="btn" id="rmPhoto">Retirer la photo</button><button type="button" class="btn" id="rmLogo">Retirer le logo</button></div>
+        <p class="muted small">PNG, JPG ou WebP, 2 Mo maximum. Les images sont réduites avant d'être conservées.</p>
+      </fieldset>
+      <fieldset><legend>Style du recto</legend>
+        <div class="colors">
+          <label>Fond 1<input type="color" data-k="c1"></label><label>Fond 2<input type="color" data-k="c2"></label>
+          <label>Texte<input type="color" data-k="tc"></label><label>Accent<input type="color" data-k="ac"></label>
+        </div>
+        <label>Typographie<select data-k="font"><option value="sans">Sans-serif</option><option value="serif">Serif</option><option value="elegant">Élégante</option><option value="round">Arrondie</option><option value="mono">Monospace</option></select></label>
+        <label>Taille des textes<input type="range" min="0.7" max="1.3" step="0.05" data-k="scale"></label>
+        <label>Mise en page<select data-k="lay"><option value="left">Photo à gauche</option><option value="center">Centrée</option><option value="band">Bandeau</option><option value="split">Diagonale</option></select></label>
+        <label>Alignement<select data-k="align"><option value="left">Gauche</option><option value="center">Centre</option><option value="right">Droite</option></select></label>
+        <label>Décaler horizontalement<input type="range" min="-150" max="150" step="5" data-k="ox"></label>
+        <label>Décaler verticalement<input type="range" min="-120" max="120" step="5" data-k="oy"></label>
+        <label>Coins arrondis<input type="range" min="0" max="80" step="2" data-k="radius"></label>
+        <label>Bordure<input type="range" min="0" max="24" step="1" data-k="border"></label>
+        <label>Motif décoratif<select data-k="pat"><option value="none">Aucun</option><option value="dots">Points</option><option value="lines">Lignes</option><option value="grid">Grille</option><option value="circles">Cercles</option></select></label>
+      </fieldset>
+      <fieldset><legend>Style du verso</legend>
+        <label class="chk"><input type="checkbox" data-k="bo"> Couleurs propres au verso</label>
+        <div class="colors">
+          <label>Fond 1<input type="color" data-k="bc1"></label><label>Fond 2<input type="color" data-k="bc2"></label><label>Texte<input type="color" data-k="btc"></label>
+        </div>
+        <label>Motif du verso<select data-k="bpat"><option value="none">Aucun</option><option value="dots">Points</option><option value="lines">Lignes</option><option value="grid">Grille</option><option value="circles">Cercles</option></select></label>
+        <label class="chk"><input type="checkbox" data-k="qr"> Motif QR décoratif (non scannable)</label>
+        <label>Texte qui varie le motif<input type="text" maxlength="60" data-k="qrText"></label>
+      </fieldset>
+      <fieldset><legend>Enregistrer</legend>
+        <label>Nom du projet<input type="text" id="pname" maxlength="40"></label>
+        <button type="button" class="btn primary" id="save">Enregistrer le projet</button>
+      </fieldset>
+    </form>
+
+    <div class="pv">
+      <div class="stick">
+        <div class="tabs"><button type="button" id="bF" class="on">Recto</button><button type="button" id="bB">Verso</button></div>
+        <div class="stage"><div id="card" title="Cliquer pour retourner la carte"><canvas id="cvF" class="face"></canvas><canvas id="cvB" class="face back"></canvas></div></div>
+        <div class="actions">
+          <button type="button" class="btn" id="xPrev">Aperçu</button>
+          <button type="button" class="btn" id="xF">PNG recto</button>
+          <button type="button" class="btn" id="xB">PNG verso</button>
+          <button type="button" class="btn" id="xBoth">Les deux PNG</button>
+          <button type="button" class="btn primary" id="xPdf">PDF</button>
+          <button type="button" class="btn" id="xPrint">Imprimer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mine" class="page" hidden>
+  <h2>Mes créations</h2>
+  <p class="muted">Projets enregistrés sur cet appareil.</p>
+  <div class="grid" id="mineGrid"></div>
+</section>
+
+<section id="about" class="page" hidden>
+  <h2>À propos d'ELIKYA</h2>
+  <p>ELIKYA — Solutions numériques conçoit des outils simples pour réaliser vos projets. ELIKYA CARTE fonctionne entièrement dans votre navigateur : aucun compte, aucun serveur, aucune donnée envoyée.</p>
+  <p class="slogan">La technologie au service de vos ambitions.</p>
+  <p class="muted">Les cartes d'identité et bancaires sont des maquettes fictives de démonstration. Elles ne doivent jamais servir à imiter un document officiel.</p>
+</section>
+</main>
+
+<dialog id="dlg"><div class="dbody"><h3>Aperçu avant exportation</h3><img id="pF" alt="Recto"><img id="pB" alt="Verso"><button class="btn primary" id="dClose">Fermer</button></div></dialog>
+<div id="printArea" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

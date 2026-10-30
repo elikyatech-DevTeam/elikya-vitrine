@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090F">
+  <title>ELIKYA FACTURE — Solutions numériques</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <img src="assets/logo.svg" alt="ELIKYA" class="brand-logo">
+        <span><strong>ELIKYA</strong><small>FACTURE</small></span>
+      </a>
+      <div class="side-label">ESPACE DE TRAVAIL</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Tableau de bord</button>
+        <button class="nav-link" data-page="documents"><span>▤</span> Factures & devis</button>
+        <button class="nav-link" data-page="clients"><span>♙</span> Clients</button>
+        <button class="nav-link" data-page="catalog"><span>▧</span> Produits & services</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Paramètres</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline"><i></i> Application locale</div>
+        <small>ELIKYA — Solutions numériques</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+        <div><span class="eyebrow">GESTION COMMERCIALE</span><h1 id="pageTitle">Tableau de bord</h1></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeToggle" title="Changer de thème" aria-label="Changer de thème">☼</button>
+          <button class="btn btn-primary" id="quickInvoice">＋ Nouvelle facture</button>
+        </div>
+      </header>
+      <div id="view" class="view"></div>
+      <footer>© <span id="year"></span> ELIKYA FACTURE <span>•</span> Vos documents, votre contrôle.</footer>
+    </main>
+  </div>
+
+  <dialog id="editorDialog" class="modal wide-modal">
+    <form id="documentForm" method="dialog">
+      <div class="modal-head"><div><span class="eyebrow" id="editorKicker">NOUVEAU DOCUMENT</span><h2 id="editorTitle">Créer une facture</h2></div><button type="button" class="icon-btn" data-close="editorDialog">✕</button></div>
+      <div id="editorContent"></div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="editorDialog">Annuler</button><button type="submit" class="btn btn-primary">Enregistrer le document</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="simpleDialog" class="modal">
+    <form id="simpleForm" method="dialog">
+      <div class="modal-head"><h2 id="simpleTitle">Ajouter</h2><button type="button" class="icon-btn" data-close="simpleDialog">✕</button></div>
+      <div id="simpleContent"></div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="simpleDialog">Annuler</button><button type="submit" class="btn btn-primary">Enregistrer</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="jsonImport" accept="application/json,.json" hidden>
+  <script src="app.js"></script>
+</body>
+</html>

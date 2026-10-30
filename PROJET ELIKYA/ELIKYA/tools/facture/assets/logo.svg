@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="ELIKYA">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A78BFA"/><stop offset="1" stop-color="#6D28D9"/></linearGradient></defs>
+<rect x="5" y="5" width="90" height="90" rx="24" fill="#12111B" stroke="#8B5CF6" stroke-width="3"/>
+<path d="M28 25h44v10H40v10h27v10H40v10h32v10H28z" fill="url(#g)"/>
+<path d="M28 25v50" stroke="#fff" stroke-width="3" opacity=".8"/>
+<circle cx="74" cy="25" r="5" fill="#A78BFA"/>
+</svg>

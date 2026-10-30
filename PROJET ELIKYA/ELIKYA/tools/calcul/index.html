@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090F">
+  <meta name="description" content="ELIKYA CALCUL — calculatrice multifonction professionnelle.">
+  <title>ELIKYA CALCUL — Solutions numériques</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#home" data-page="home">
+      <img src="assets/logo.svg" alt="ELIKYA" class="brand-logo">
+      <span><b>ELIKYA</b><small>CALCUL</small></span>
+    </a>
+    <nav class="nav-list" aria-label="Navigation principale">
+      <button class="nav-link active" data-page="home"><span>⌂</span> Accueil</button>
+      <button class="nav-link" data-page="standard"><span>＋</span> Calculatrice standard</button>
+      <button class="nav-link" data-page="scientific"><span>ƒx</span> Scientifique</button>
+      <button class="nav-link" data-page="daily"><span>％</span> Calculs quotidiens</button>
+      <button class="nav-link" data-page="converter"><span>⇄</span> Convertisseur</button>
+      <button class="nav-link" data-page="finance"><span>◈</span> Finance</button>
+      <button class="nav-link" data-page="history"><span>◷</span> Historique</button>
+      <button class="nav-link" data-page="about"><span>ⓘ</span> À propos</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="theme-toggle" id="themeToggle">☼ <span>Passer au thème clair</span></button>
+      <p>La technologie au service<br>de vos ambitions.</p>
+      <small>ELIKYA CALCUL · v1.0</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+      <div><span class="eyebrow">ELIKYA — SOLUTIONS NUMÉRIQUES</span><h1 id="pageTitle">Accueil</h1></div>
+      <div class="top-actions"><span class="status-dot"></span><span class="online-label">Prêt à calculer</span></div>
+    </header>
+
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="pill">VOTRE ESPACE DE CALCUL</span>
+          <h2>Les calculs essentiels,<br><em>en un seul endroit.</em></h2>
+          <p>Une boîte à outils mathématique, pratique et financière conçue pour vous accompagner au quotidien.</p>
+          <button class="primary-btn" data-goto="standard">Commencer à calculer <span>→</span></button>
+        </div>
+        <div class="hero-mark"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-symbol">∑</div><span>CALCUL<br>INTELLIGENT</span></div>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">EXPLOREZ LES OUTILS</span><h3>Que souhaitez-vous calculer ?</h3></div></div>
+      <div class="tool-grid">
+        <button class="tool-card" data-goto="standard"><span class="tool-icon">＋</span><b>Calculatrice standard</b><small>Les opérations du quotidien</small><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-goto="scientific"><span class="tool-icon">ƒx</span><b>Calculatrice scientifique</b><small>Fonctions avancées et trigonométrie</small><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-goto="daily"><span class="tool-icon">％</span><b>Calculs quotidiens</b><small>Pourcentages, TVA, notes et âge</small><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-goto="converter"><span class="tool-icon">⇄</span><b>Convertisseur d'unités</b><small>Longueur, masse, volume et plus</small><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-goto="finance"><span class="tool-icon">◈</span><b>Calculateur financier</b><small>Épargne, intérêts et prêts</small><span class="card-arrow">↗</span></button>
+        <button class="tool-card" data-goto="history"><span class="tool-icon">◷</span><b>Historique</b><small>Retrouvez vos calculs récents</small><span class="card-arrow">↗</span></button>
+      </div>
+      <div class="home-note"><span>✦</span><div><b>Un outil, plusieurs possibilités.</b><p>Vos calculs et votre historique restent enregistrés localement sur cet appareil.</p></div></div>
+    </section>
+
+    <section class="page" id="page-standard">
+      <div class="calculator-layout">
+        <div class="panel calculator-panel">
+          <div class="panel-top"><div><span class="eyebrow">MODE CLASSIQUE</span><h2>Calculatrice standard</h2></div><span class="mode-tag">STANDARD</span></div>
+          <div class="calc-display">
+            <div class="expression" id="stdExpression">0</div>
+            <div class="result" id="stdResult">0</div>
+          </div>
+          <div class="memory-row">
+            <button data-memory="MC">MC</button><button data-memory="MR">MR</button><button data-memory="M+">M+</button><button data-memory="M-">M−</button>
+            <button id="pasteBtn">Coller</button><button id="copyBtn">Copier</button>
+          </div>
+          <div class="keypad" id="standardKeys">
+            <button class="key utility" data-action="clear">AC</button><button class="key utility" data-action="delete">⌫</button><button class="key utility" data-value="%">%</button><button class="key operator" data-value="/">÷</button>
+            <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key operator" data-value="*">×</button>
+            <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key operator" data-value="-">−</button>
+            <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key operator" data-value="+">+</button>
+            <button class="key utility" data-action="sign">±</button><button class="key" data-value="0">0</button><button class="key" data-value=".">,</button><button class="key equals" data-action="equals">=</button>
+          </div>
+          <p class="keyboard-hint">Astuce : utilisez votre clavier. Entrée = résultat · Échap = effacer.</p>
+        </div>
+        <aside class="panel side-history"><div class="panel-top"><div><span class="eyebrow">MÉMOIRE LOCALE</span><h3>Derniers calculs</h3></div><button class="text-btn" data-goto="history">Tout voir</button></div><div id="miniHistory" class="mini-history"><p class="muted">Aucun calcul enregistré.</p></div></aside>
+      </div>
+    </section>
+
+    <section class="page" id="page-scientific">
+      <div class="panel scientific-panel">
+        <div class="panel-top"><div><span class="eyebrow">MODE AVANCÉ</span><h2>Calculatrice scientifique</h2></div><div class="angle-switch"><label for="angleMode">Angle</label><select id="angleMode"><option value="DEG">Degrés (DEG)</option><option value="RAD">Radians (RAD)</option></select></div></div>
+        <div class="calc-display sci-display"><div class="expression" id="sciExpression">0</div><div class="result" id="sciResult">0</div></div>
+        <div class="sci-tools">
+          <button data-sci="sin(">sin</button><button data-sci="cos(">cos</button><button data-sci="tan(">tan</button><button data-sci="asin(">sin⁻¹</button><button data-sci="acos(">cos⁻¹</button><button data-sci="atan(">tan⁻¹</button>
+          <button data-sci="sqrt(">√</button><button data-sci="cbrt(">∛</button><button data-sci="^2">x²</button><button data-sci="^">xʸ</button><button data-sci="exp(">eˣ</button><button data-sci="abs(">abs</button>
+          <button data-sci="log(">log</button><button data-sci="ln(">ln</button><button data-sci="!">n!</button><button data-sci="pi">π</button><button data-sci="e">e</button><button data-sci="(">(</button><button data-sci=")">)</button>
+        </div>
+        <div class="keypad sci-keypad" id="scientificKeys">
+          <button class="key utility" data-action="clear">AC</button><button class="key utility" data-action="delete">⌫</button><button class="key utility" data-value="%">%</button><button class="key operator" data-value="/">÷</button>
+          <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key operator" data-value="*">×</button>
+          <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key operator" data-value="-">−</button>
+          <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key operator" data-value="+">+</button>
+          <button class="key utility" data-action="sign">±</button><button class="key" data-value="0">0</button><button class="key" data-value=".">,</button><button class="key equals" data-action="equals">=</button>
+        </div>
+        <p class="keyboard-hint">Les fonctions trigonométriques utilisent le mode d'angle sélectionné.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-daily">
+      <div class="section-heading"><div><span class="eyebrow">OUTILS PRATIQUES</span><h2>Calculs quotidiens</h2></div></div>
+      <div class="daily-grid">
+        <article class="panel form-card"><h3>Pourcentages</h3><label>Calculer X % d'un nombre</label><div class="inline-fields"><input id="pctX" type="number" placeholder="Pourcentage"><input id="pctN" type="number" placeholder="Nombre"></div><output id="pctOut">Résultat : —</output><hr><label>Quelle part représente A de B ?</label><div class="inline-fields"><input id="partA" type="number" placeholder="Valeur A"><input id="partB" type="number" placeholder="Valeur B"></div><output id="partOut">Résultat : —</output><hr><label>Augmentation / réduction</label><div class="inline-fields"><input id="changeBase" type="number" placeholder="Valeur initiale"><input id="changeRate" type="number" placeholder="Taux %"></div><div class="inline-fields"><button class="secondary-btn" id="increaseBtn">Augmenter</button><button class="secondary-btn" id="decreaseBtn">Réduire</button></div><output id="changeOut">Résultat : —</output></article>
+        <article class="panel form-card"><h3>Moyenne des notes</h3><label>Notes (séparées par des virgules)</label><textarea id="grades" rows="3" placeholder="Ex. : 12, 15, 14, 17"></textarea><label>Coefficients (facultatif, même ordre)</label><input id="weights" placeholder="Ex. : 1, 2, 1, 3"><button class="primary-btn full-btn" id="averageBtn">Calculer la moyenne</button><output id="averageOut">Moyenne : —</output></article>
+        <article class="panel form-card"><h3>Calcul de TVA</h3><label>Montant de départ</label><input id="vatAmount" type="number" placeholder="Montant"><label>Taux de TVA (%)</label><input id="vatRate" type="number" value="16" step="0.01"><div class="button-row"><button class="secondary-btn" id="vatAdd">HT → TTC</button><button class="secondary-btn" id="vatRemove">TTC → HT</button></div><output id="vatOut">Résultat : —</output></article>
+        <article class="panel form-card"><h3>Calcul de remise</h3><label>Prix initial</label><input id="discountPrice" type="number" placeholder="Prix"><label>Réduction (%)</label><input id="discountRate" type="number" placeholder="Ex. : 15"><button class="primary-btn full-btn" id="discountBtn">Calculer la remise</button><output id="discountOut">Prix final : —</output></article>
+        <article class="panel form-card"><h3>Bénéfice commercial</h3><label>Prix d'achat</label><input id="buyPrice" type="number" placeholder="Coût d'achat"><label>Prix de vente</label><input id="sellPrice" type="number" placeholder="Prix de vente"><label>Dépenses supplémentaires</label><input id="extraCost" type="number" value="0"><button class="primary-btn full-btn" id="profitBtn">Calculer le bénéfice</button><output id="profitOut">Bénéfice net : —</output></article>
+        <article class="panel form-card"><h3>Calcul d'âge</h3><label>Date de naissance</label><input id="birthDate" type="date"><button class="primary-btn full-btn" id="ageBtn">Calculer mon âge</button><output id="ageOut">Âge : —</output></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-converter">
+      <div class="section-heading"><div><span class="eyebrow">CONVERSIONS AUTOMATIQUES</span><h2>Convertisseur d'unités</h2></div></div>
+      <div class="panel converter-panel">
+        <div class="converter-category"><label for="unitCategory">Catégorie</label><select id="unitCategory"></select></div>
+        <div class="conversion-grid">
+          <div class="unit-box"><label for="unitInput">Valeur</label><input id="unitInput" type="number" value="1" step="any"><select id="unitFrom"></select></div>
+          <button class="swap-btn" id="swapUnits" aria-label="Inverser les unités">⇄</button>
+          <div class="unit-box result-unit"><label for="unitOutput">Résultat</label><input id="unitOutput" readonly><select id="unitTo"></select></div>
+        </div>
+        <p class="conversion-note" id="conversionNote">La conversion se met à jour automatiquement.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-finance">
+      <div class="section-heading"><div><span class="eyebrow">PROJECTION ET PLANIFICATION</span><h2>Calculateur financier</h2></div></div>
+      <div class="daily-grid finance-grid">
+        <article class="panel form-card"><h3>Épargne régulière</h3><label>Versement périodique</label><input id="saveDeposit" type="number" placeholder="Montant"><label>Taux annuel (%)</label><input id="saveRate" type="number" value="0" step="any"><label>Durée (années)</label><input id="saveYears" type="number" placeholder="Durée"><label>Versements par an</label><select id="saveFreq"><option value="12">Mensuel</option><option value="4">Trimestriel</option><option value="1">Annuel</option></select><button class="primary-btn full-btn" id="saveBtn">Calculer l'épargne</button><output id="saveOut">Capital estimé : —</output></article>
+        <article class="panel form-card"><h3>Intérêts simples</h3><label>Capital initial</label><input id="simpleCapital" type="number"><label>Taux annuel (%)</label><input id="simpleRate" type="number" step="any"><label>Durée (années)</label><input id="simpleYears" type="number" step="any"><button class="primary-btn full-btn" id="simpleBtn">Calculer</button><output id="simpleOut">Intérêts : —</output></article>
+        <article class="panel form-card"><h3>Intérêts composés</h3><label>Capital initial</label><input id="compoundCapital" type="number"><label>Taux annuel (%)</label><input id="compoundRate" type="number" step="any"><label>Durée (années)</label><input id="compoundYears" type="number" step="any"><label>Capitalisations par an</label><select id="compoundFreq"><option value="1">1 — Annuel</option><option value="4">4 — Trimestriel</option><option value="12">12 — Mensuel</option><option value="365">365 — Quotidien</option></select><button class="primary-btn full-btn" id="compoundBtn">Calculer</button><output id="compoundOut">Capital final : —</output></article>
+        <article class="panel form-card"><h3>Mensualité de prêt</h3><label>Montant emprunté</label><input id="loanAmount" type="number"><label>Taux annuel (%)</label><input id="loanRate" type="number" step="any"><label>Durée (années)</label><input id="loanYears" type="number"><button class="primary-btn full-btn" id="loanBtn">Calculer la mensualité</button><output id="loanOut">Mensualité : —</output><small class="muted">Estimation hors frais, assurance et autres charges.</small></article>
+        <article class="panel form-card"><h3>Marge commerciale</h3><label>Coût total</label><input id="marginCost" type="number"><label>Prix de vente</label><input id="marginSell" type="number"><button class="primary-btn full-btn" id="marginBtn">Calculer la marge</button><output id="marginOut">Marge : —</output></article>
+        <article class="panel form-card"><h3>Conversion de devises manuelle</h3><label>Montant à convertir</label><input id="fxAmount" type="number" placeholder="Montant"><div class="inline-fields"><input id="fxFrom" value="USD" aria-label="Devise source"><input id="fxTo" value="CDF" aria-label="Devise cible"></div><label>Taux saisi : 1 unité source =</label><input id="fxRate" type="number" step="any" placeholder="Taux manuel"><button class="primary-btn full-btn" id="fxBtn">Convertir</button><output id="fxOut">Résultat : —</output><small class="muted">Aucun taux en direct : entrez vous-même un taux fiable et à jour.</small></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-history">
+      <div class="section-heading"><div><span class="eyebrow">VOTRE MÉMOIRE</span><h2>Historique des calculs</h2></div><button class="danger-btn" id="clearHistory">Effacer tout</button></div>
+      <div class="panel history-panel" id="historyList"><p class="muted">Aucun calcul enregistré pour le moment.</p></div>
+    </section>
+
+    <section class="page" id="page-about">
+      <div class="panel about-panel"><img src="assets/logo.svg" alt="ELIKYA" class="about-logo"><span class="eyebrow">SOLUTIONS NUMÉRIQUES</span><h2>ELIKYA CALCUL</h2><p>Une calculatrice multifonction qui réunit les opérations classiques, les fonctions scientifiques, les conversions et les outils de gestion financière dans une interface simple et moderne.</p><blockquote>« La technologie au service de vos ambitions. »</blockquote><div class="about-stats"><div><b>8</b><small>Espaces de navigation</small></div><div><b>100%</b><small>Calculs côté navigateur</small></div><div><b>0</b><small>Compte nécessaire</small></div></div><p class="muted">Les données d'historique et le thème sont conservés dans le stockage local du navigateur. Aucun calcul n'est envoyé à un serveur.</p></div>
+    </section>
+    <footer class="footer">© 2026 ELIKYA — Solutions numériques <span>Conçu pour calculer simplement.</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
