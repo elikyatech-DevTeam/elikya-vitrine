@@ -59,3 +59,39 @@ Il ne stocke pas les demandes et ne remplace pas un backend de traitement de for
 - Tester les liens et le formulaire sur téléphone et ordinateur.
 
 Projet statique HTML5, CSS3 et JavaScript Vanilla. Aucune plateforme EDU, COMMERCE, EVENT ou ENTREPRISE indépendante n'est créée.
+
+
+9. TRAVAILLER À PLUSIEURS AVEC GITHUB (WINDOWS 10 + VS CODE)
+
+Accès nécessaire : un administrateur doit ajouter le collaborateur au dépôt GitHub avec les droits adaptés. Acceptez l'invitation et connectez-vous à GitHub dans votre navigateur. Installez Git (cocher la case Add to Path lors de l'installation) et VS Code si nécessaire.
+
+CLONER LE PROJET (dans le terminal PowerShell de VS Code)
+1. Ouvrez VS Code, puis Terminal > Nouveau terminal.
+2. Placez-vous dans le dossier où garder le projet, puis exécutez :
+	cd $HOME\Documents
+	git clone https://github.com/elikyatech-DevTeam/elikya-vitrine.git
+	cd elikya-vitrine
+	code .
+
+TRAVAIL QUOTIDIEN
+Avant de commencer, récupérez les dernières modifications et créez votre branche de travail :
+	git switch main
+	git pull origin main
+	git switch -c feature/description-courte
+
+Remplacez feature/description-courte par un nom simple, par exemple feature/page-contact. Travaillez et testez vos changements, puis vérifiez-les et envoyez-les :
+	git status
+	git add .
+	git commit -m "Décrire brièvement la modification"
+	git push -u origin feature/description-courte
+
+Sur GitHub, ouvrez une Pull Request de votre branche vers main, décrivez les changements et demandez une relecture. Après validation et fusion, reprenez le travail ainsi :
+	git switch main
+	git pull origin main
+
+BONNES PRATIQUES
+- Ne travaillez pas directement sur main : une branche par tâche ou correction.
+- Avant de modifier des fichiers, synchronisez main et créez votre branche.
+- Faites des changements ciblés, testez le site dans un navigateur et écrivez des messages de commit clairs.
+- Relisez git status avant git add . ; ne publiez jamais de mot de passe, clé ou donnée privée.
+- En cas de conflit, ne supprimez pas les changements d'un autre : demandez de l'aide si nécessaire.
