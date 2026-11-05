@@ -6,7 +6,7 @@ const ELIKYA_CONFIG = {
   whatsapp: "243987937181 ", // Exemple : 243XXXXXXXXX (sans +, espace ni tiret)
   phone: "+243987937181",
   email: "elikyatech00@gmail.com",
-  location: "Q.Murara, AV Du palmier, N°007",
+  location: "RDC, Goma, Q.Murara, AV Du palmier, N°007",
   // Ajoutez les URL réelles des réseaux sociaux. Laissez vide si indisponible.
   socials: {
     facebook: "Elikya-TECH",
