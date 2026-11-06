@@ -44,7 +44,7 @@ const ELIKYA_CONFIG = {
     header.innerHTML = `
       <div class="container nav-wrap">
         <a class="brand" href="${base}index.html" aria-label="ELIKYA, accueil">
-          <img src="${base}assets/logo/elikya-logo.svg" alt="">
+          <img src="${base}assets/logo/E_logo_04_dynamique.png" alt="">
           <span>ELIKYA<small>SOLUTIONS NUMÉRIQUES</small></span>
         </a>
         <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
@@ -77,7 +77,7 @@ const ELIKYA_CONFIG = {
     footer.innerHTML = `
       <div class="container">
         <div class="footer-grid">
-          <div class="footer-brand"><a class="brand" href="${base}index.html"><img src="${base}assets/logo/elikya-logo.svg" alt=""><span>ELIKYA<small>SOLUTIONS NUMÉRIQUES</small></span></a><p>Des outils numériques pratiques, des sites web professionnels et des solutions adaptées à vos ambitions.</p></div>
+          <div class="footer-brand"><a class="brand" href="${base}index.html"><img src="${base}assets/logo/E_logo_04_dynamique.png" alt=""><span>ELIKYA<small>SOLUTIONS NUMÉRIQUES</small></span></a><p>Des outils numériques pratiques, des sites web professionnels et des solutions adaptées à vos ambitions.</p></div>
           <div class="footer-col"><h3>Navigation</h3>${navItems.map(([label,url])=>`<a href="${url}">${label}</a>`).join("")}</div>
           <div class="footer-col"><h3>Nos solutions</h3>${solutionLinks.map(([label,url])=>`<a href="${pageBase}${url}">${label}</a>`).join("")}</div>
           <div class="footer-col"><h3>Contact</h3>${contactLines}</div>
