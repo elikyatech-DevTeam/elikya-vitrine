@@ -39,16 +39,16 @@ const ELIKYA_CONFIG = {
     ["Contact", `${pageBase}contact.html`, "contact"]
   ];
   const languages = [
-    { code: "fr", label: "Français", flag: "🇫🇷" },
-    { code: "en", label: "Anglais", flag: "🇬🇧" },
-    { code: "zh-CN", label: "Chinois mandarin", flag: "🇨🇳" },
-    { code: "hi", label: "Hindi", flag: "🇮🇳" },
-    { code: "es", label: "Espagnol", flag: "🇪🇸" },
-    { code: "ar", label: "Arabe", flag: "🇸🇦" },
-    { code: "bn", label: "Bengali", flag: "🇧🇩" },
-    { code: "pt", label: "Portugais", flag: "🇵🇹" },
-    { code: "sw", label: "Swahili", flag: "🇹🇿" },
-    { code: "ln", label: "Lingala", flag: "🇨🇩" }
+    { code: "fr", label: "Français" },
+    { code: "en", label: "Anglais" },
+    { code: "zh-CN", label: "Chinois mandarin" },
+    { code: "hi", label: "Hindi" },
+    { code: "es", label: "Espagnol" },
+    { code: "ar", label: "Arabe" },
+    { code: "bn", label: "Bengali" },
+    { code: "pt", label: "Portugais" },
+    { code: "sw", label: "Swahili" },
+    { code: "ln", label: "Lingala" }
   ];
 
   const header = document.getElementById("site-header");
@@ -56,7 +56,7 @@ const ELIKYA_CONFIG = {
     header.className = "site-header";
     header.innerHTML = `
       <div class="container nav-wrap">
-        <a class="brand" href="${base}index.html" aria-label="ELIKYA, accueil">
+        <a class="brand notranslate" translate="no" href="${base}index.html" aria-label="ELIKYA, accueil">
           <img src="${base}assets/logo/E_logo_04_dynamique.png" alt="">
           <span>ELIKYA<small>SOLUTIONS NUMÉRIQUES</small></span>
         </a>
@@ -91,7 +91,7 @@ const ELIKYA_CONFIG = {
     footer.innerHTML = `
       <div class="container">
         <div class="footer-grid">
-          <div class="footer-brand"><a class="brand" href="${base}index.html"><img src="${base}assets/logo/E_logo_04_dynamique.png" alt=""><span>ELIKYA<small>SOLUTIONS NUMÉRIQUES</small></span></a><p>Des outils numériques pratiques, des sites web professionnels et des solutions adaptées à vos ambitions.</p></div>
+          <div class="footer-brand"><a class="brand notranslate" translate="no" href="${base}index.html"><img src="${base}assets/logo/E_logo_04_dynamique.png" alt=""><span>ELIKYA<small>SOLUTIONS NUMÉRIQUES</small></span></a><p>Des outils numériques pratiques, des sites web professionnels et des solutions adaptées à vos ambitions.</p></div>
           <div class="footer-col"><h3>Navigation</h3>${navItems.map(([label,url])=>`<a href="${url}">${label}</a>`).join("")}</div>
           <div class="footer-col"><h3>Nos solutions</h3>${solutionLinks.map(([label,url])=>`<a href="${pageBase}${url}">${label}</a>`).join("")}</div>
           <div class="footer-col"><h3>Contact</h3>${contactLines}</div>
@@ -158,10 +158,14 @@ const ELIKYA_CONFIG = {
       event.preventDefault();
       const feedback = document.getElementById("form-feedback");
       const data = new FormData(form);
+      // Ouvrir la fenêtre pendant le geste utilisateur évite le blocage après l'attente de validation du téléphone.
+      const whatsappWindow = ELIKYA_CONFIG.whatsapp.trim() ? window.open("about:blank", "_blank") : null;
+      if (whatsappWindow) whatsappWindow.opener = null;
       let senderPhone = data.get("phone") || "Non renseigné";
       if (!phoneInstance && data.get("phone") && !String(data.get("phone")).trim().startsWith("+")) {
         feedback.textContent = "Le sélecteur de pays est indisponible. Ajoutez l’indicatif international, par exemple +243.";
         feedback.className = "form-feedback error";
+        if (whatsappWindow) whatsappWindow.close();
         document.getElementById("contact-phone").focus();
         return;
       }
@@ -171,6 +175,7 @@ const ELIKYA_CONFIG = {
           if (!phoneInstance.isValidNumber()) {
             feedback.textContent = "Vérifiez le numéro ou son indicatif de pays.";
             feedback.className = "form-feedback error";
+            if (whatsappWindow) whatsappWindow.close();
             document.getElementById("contact-phone").focus();
             return;
           }
@@ -194,13 +199,19 @@ const ELIKYA_CONFIG = {
       ];
       const message = lines.join("\n");
       if (ELIKYA_CONFIG.whatsapp.trim()) {
-        feedback.replaceChildren(document.createTextNode("Votre message est prêt. Cliquez pour ouvrir WhatsApp, vérifiez-le puis envoyez-le : "));
-        const whatsappLink = document.createElement("a");
-        whatsappLink.href = `https://wa.me/${normalizedWhatsApp()}?text=${encodeURIComponent(message)}`;
-        whatsappLink.target = "_blank";
-        whatsappLink.rel = "noopener noreferrer";
-        whatsappLink.textContent = "Ouvrir WhatsApp";
-        feedback.append(whatsappLink);
+        const whatsappUrl = `https://wa.me/${normalizedWhatsApp()}?text=${encodeURIComponent(message)}`;
+        if (whatsappWindow && !whatsappWindow.closed) {
+          whatsappWindow.location.replace(whatsappUrl);
+          feedback.textContent = "WhatsApp est ouvert sur la conversation ELIKYA. Vérifiez le message puis appuyez sur Envoyer.";
+        } else {
+          feedback.replaceChildren(document.createTextNode("La fenêtre a été bloquée. Ouvrez la conversation ELIKYA, vérifiez le message puis appuyez sur Envoyer : "));
+          const whatsappLink = document.createElement("a");
+          whatsappLink.href = whatsappUrl;
+          whatsappLink.target = "_blank";
+          whatsappLink.rel = "noopener noreferrer";
+          whatsappLink.textContent = "Ouvrir WhatsApp";
+          feedback.append(whatsappLink);
+        }
         if (ELIKYA_CONFIG.email.trim()) {
           feedback.append(document.createTextNode(" · "));
           const emailLink = document.createElement("a");
@@ -281,8 +292,8 @@ const ELIKYA_CONFIG = {
   }
 
   function languageSwitcher(id, withLabel) {
-    const options = languages.map(language => `<option value="${language.code}">${language.flag} ${language.code.toUpperCase()} — ${language.label}</option>`).join("");
-    return `${withLabel ? '<span class="language-label">Langue</span>' : ""}<div class="language-control"><span class="language-current" data-language-summary><span class="language-flag">🇫🇷</span><b>FR</b><span aria-hidden="true">⌄</span></span><select id="language-${id}" data-language-select aria-label="Choisir la langue d’affichage">${options}</select></div><span class="language-status sr-only" data-language-status role="status" aria-live="polite"></span>`;
+    const options = languages.map(language => `<option value="${language.code}">${language.code.toUpperCase()} — ${language.label}</option>`).join("");
+    return `${withLabel ? '<span class="language-label">Langue</span>' : ""}<div class="language-control"><span class="language-current" data-language-summary aria-hidden="true"><svg class="language-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>FR</b><svg class="language-chevron" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg></span><select id="language-${id}" data-language-select aria-label="Choisir la langue du site">${options}</select></div><span class="language-status sr-only" data-language-status role="status" aria-live="polite"></span>`;
   }
 
   function updateLanguageSummary(code) {
@@ -290,7 +301,8 @@ const ELIKYA_CONFIG = {
     document.querySelectorAll("[data-language-select]").forEach(select => {
       if (select.value !== language.code) select.value = language.code;
       const summary = select.parentElement.querySelector("[data-language-summary]");
-      if (summary) summary.innerHTML = `<span class="language-flag">${language.flag}</span><b>${language.code.toUpperCase()}</b><span aria-hidden="true">⌄</span>`;
+      if (summary) summary.innerHTML = `<svg class="language-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>${language.code.toUpperCase()}</b><svg class="language-chevron" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg>`;
+      if (summary) summary.parentElement.setAttribute("data-current-language", language.label);
     });
   }
 
@@ -306,7 +318,7 @@ const ELIKYA_CONFIG = {
       setLanguageStatus("La traduction Google sera disponible après la mise en ligne du site.");
       return;
     }
-    // Le widget officiel est réservé à certains sites non commerciaux ; Google Translate ouvre ici sa traduction du site dans son propre service.
+    // Traduction gratuite en ligne via le service Google Translate ; la page traduite est servie par Google.
     const translateUrl = new URL("https://translate.google.com/translate");
     translateUrl.searchParams.set("sl", "fr");
     translateUrl.searchParams.set("tl", code);
