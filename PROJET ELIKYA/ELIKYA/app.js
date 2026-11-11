@@ -3,16 +3,17 @@
 const ELIKYA_CONFIG = {
   brand: "ELIKYA",
   // Remplacez les chaînes vides par les coordonnées officielles.
-  whatsapp: "243987937181 ", // Exemple : 243XXXXXXXXX (sans +, espace ni tiret)
-  phone: "+243987937181",
+  whatsapp: "243987937181", // Exemple : 243XXXXXXXXX (sans +, espace ni tiret)
+  phone: "+243 987 937 181",
   email: "elikyatech00@gmail.com",
   location: "RDC, Goma, Q.Murara, AV Du palmier, N°007",
-  // Ajoutez les URL réelles des réseaux sociaux. Laissez vide si indisponible.
+  // Renseignez ici les profils officiels. Une URL vide affiche « lien indisponible ».
   socials: {
-    facebook: "Elikya-TECH",
-    instagram: "Elikya-TECH",
-    linkedin: "Elikya-TECH",
-    tiktok: "Elikya-TECH"
+    facebook: "",
+    instagram: "",
+    linkedin: "",
+    tiktok: "",
+    github: "https://github.com/elikyatech-DevTeam/"
   },
   // Renseignez les chemins lorsque les applications seront réellement intégrées.
   // Exemple : "tools/qr/index.html" depuis la racine, ou "../tools/qr/index.html" selon la page.
@@ -37,6 +38,18 @@ const ELIKYA_CONFIG = {
     ["À propos", `${pageBase}apropos.html`, "about"],
     ["Contact", `${pageBase}contact.html`, "contact"]
   ];
+  const languages = [
+    { code: "fr", label: "Français", flag: "🇫🇷" },
+    { code: "en", label: "Anglais", flag: "🇬🇧" },
+    { code: "zh-CN", label: "Chinois mandarin", flag: "🇨🇳" },
+    { code: "hi", label: "Hindi", flag: "🇮🇳" },
+    { code: "es", label: "Espagnol", flag: "🇪🇸" },
+    { code: "ar", label: "Arabe", flag: "🇸🇦" },
+    { code: "bn", label: "Bengali", flag: "🇧🇩" },
+    { code: "pt", label: "Portugais", flag: "🇵🇹" },
+    { code: "sw", label: "Swahili", flag: "🇹🇿" },
+    { code: "ln", label: "Lingala", flag: "🇨🇩" }
+  ];
 
   const header = document.getElementById("site-header");
   if (header) {
@@ -51,6 +64,7 @@ const ELIKYA_CONFIG = {
         <nav class="nav-links" aria-label="Navigation principale">
           ${navItems.map(([label,url,key]) => `<a href="${url}" class="${page===key?"active":""}">${label}</a>`).join("")}
           <a class="nav-cta" href="${pageBase}contact.html">Demander un devis ↗</a>
+          ${languageSwitcher("header", false)}
         </nav>
       </div>`;
     const toggle = header.querySelector(".menu-toggle");
@@ -70,9 +84,9 @@ const ELIKYA_CONFIG = {
     footer.className = "site-footer";
     const solutionLinks = [["ELIKYA EDU","solutions.html#edu"],["ELIKYA COMMERCE","solutions.html#commerce"],["ELIKYA ENTREPRISE","solutions.html#entreprise"],["ELIKYA EVENT","solutions.html#event"],["ELIKYA WEB","solutions.html#web"]];
     const contactLines = [
-      ELIKYA_CONFIG.whatsapp ? `<a href="https://wa.me/${ELIKYA_CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>` : `<span>WhatsApp : à configurer</span>`,
+      ELIKYA_CONFIG.whatsapp ? `<a href="https://wa.me/${normalizedWhatsApp()}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : `<span>WhatsApp : à configurer</span>`,
       ELIKYA_CONFIG.email ? `<a href="mailto:${ELIKYA_CONFIG.email}">E-mail</a>` : `<span>E-mail : à configurer</span>`,
-      ELIKYA_CONFIG.phone ? `<a href="tel:${ELIKYA_CONFIG.phone.replace(/\\s/g,"")}">Téléphone</a>` : `<span>Téléphone : à configurer</span>`
+      ELIKYA_CONFIG.phone ? `<a href="tel:${normalizedPhone()}">Téléphone</a>` : `<span>Téléphone : à configurer</span>`
     ].join("");
     footer.innerHTML = `
       <div class="container">
@@ -81,6 +95,7 @@ const ELIKYA_CONFIG = {
           <div class="footer-col"><h3>Navigation</h3>${navItems.map(([label,url])=>`<a href="${url}">${label}</a>`).join("")}</div>
           <div class="footer-col"><h3>Nos solutions</h3>${solutionLinks.map(([label,url])=>`<a href="${pageBase}${url}">${label}</a>`).join("")}</div>
           <div class="footer-col"><h3>Contact</h3>${contactLines}</div>
+          <div class="footer-col footer-language"><h3>Langue</h3>${languageSwitcher("footer", false)}</div>
         </div>
         <div class="footer-bottom"><span>© 2026 ELIKYA — Solutions numériques. Tous droits réservés.</span><div class="footer-legal"><a href="${pageBase}mentions-legales.html">Mentions légales</a><a href="${pageBase}confidentialite.html">Confidentialité</a></div></div>
       </div>`;
@@ -90,14 +105,45 @@ const ELIKYA_CONFIG = {
   document.querySelectorAll("[data-contact]").forEach(el => {
     const key = el.dataset.contact;
     const value = ELIKYA_CONFIG[key];
-    el.textContent = value || "À compléter";
+    if (!value) {
+      el.textContent = "À compléter";
+      return;
+    }
+    if (key === "whatsapp") {
+      el.replaceChildren(contactLink(`https://wa.me/${normalizedWhatsApp()}`, value, true));
+    } else if (key === "phone") {
+      el.replaceChildren(contactLink(`tel:${normalizedPhone()}`, value));
+    } else if (key === "email") {
+      el.replaceChildren(contactLink(`mailto:${value}`, value));
+    } else {
+      el.textContent = value;
+    }
   });
   const socialBox = document.querySelector("[data-social-links]");
   if (socialBox) {
-    const links = Object.entries(ELIKYA_CONFIG.socials).filter(([,url]) => url.trim());
-    socialBox.innerHTML = links.length
-      ? links.map(([name,url])=>`<a href="${safeUrl(url)}" target="_blank" rel="noopener">${name[0].toUpperCase()+name.slice(1)}</a>`).join("")
-      : "<span>Liens à configurer</span>";
+    socialBox.innerHTML = Object.entries(ELIKYA_CONFIG.socials).map(([name, url]) => {
+      const label = ({ facebook: "Facebook", instagram: "Instagram", linkedin: "LinkedIn", tiktok: "TikTok", github: "GitHub" })[name] || name;
+      const unavailable = !url || !url.trim();
+      const tooltip = unavailable ? `${label} — lien indisponible pour le moment` : label;
+      const icon = socialIcon(name);
+      return unavailable
+        ? `<button class="social-link is-unavailable" type="button" data-network="${name}" data-label="${label}" title="${tooltip}" aria-label="${tooltip}" aria-describedby="social-status">${icon}</button>`
+        : `<a class="social-link" data-network="${name}" href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" title="${tooltip}" aria-label="${label} (nouvel onglet)">${icon}</a>`;
+    }).join("") + '<span class="social-feedback" id="social-status" role="status" aria-live="polite"></span>';
+    socialBox.querySelectorAll(".is-unavailable").forEach(button => button.addEventListener("click", () => {
+      document.getElementById("social-status").textContent = `${button.dataset.label} : lien indisponible pour le moment.`;
+    }));
+  }
+
+  document.querySelectorAll("[data-language-select]").forEach(select => {
+    select.addEventListener("change", () => chooseLanguage(select.value));
+  });
+  document.querySelectorAll("[data-language-select]").forEach(select => updateLanguageSummary(select.value));
+
+  const phoneHost = document.querySelector("[data-phone-input]");
+  if (phoneHost) {
+    phoneHost.innerHTML = '<input id="contact-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="phone-help" placeholder="Votre numéro de téléphone">';
+    loadPhoneSelector(phoneHost.querySelector("input"));
   }
 
   // Préremplit l'objet du formulaire depuis les boutons des pages Solutions.
@@ -108,27 +154,67 @@ const ELIKYA_CONFIG = {
   // Contact : ouverture de WhatsApp ou e-mail seulement si le propriétaire l'a configuré.
   const form = document.getElementById("contact-form");
   if (form) {
-    form.addEventListener("submit", event => {
+    form.addEventListener("submit", async event => {
       event.preventDefault();
       const feedback = document.getElementById("form-feedback");
       const data = new FormData(form);
+      let senderPhone = data.get("phone") || "Non renseigné";
+      if (!phoneInstance && data.get("phone") && !String(data.get("phone")).trim().startsWith("+")) {
+        feedback.textContent = "Le sélecteur de pays est indisponible. Ajoutez l’indicatif international, par exemple +243.";
+        feedback.className = "form-feedback error";
+        document.getElementById("contact-phone").focus();
+        return;
+      }
+      if (phoneInstance && data.get("phone")) {
+        try {
+          await phoneInstance.promise;
+          if (!phoneInstance.isValidNumber()) {
+            feedback.textContent = "Vérifiez le numéro ou son indicatif de pays.";
+            feedback.className = "form-feedback error";
+            document.getElementById("contact-phone").focus();
+            return;
+          }
+          senderPhone = phoneInstance.getNumber();
+        } catch {
+          const country = phoneInstance.getSelectedCountry();
+          const nationalNumber = String(data.get("phone")).replace(/\D/g, "").replace(/^0+/, "");
+          senderPhone = String(data.get("phone")).trim().startsWith("+")
+            ? String(data.get("phone")).trim()
+            : country ? `+${country.dialCode}${nationalNumber}` : data.get("phone");
+        }
+      }
       const lines = [
         "Bonjour ELIKYA, je souhaite vous contacter.",
         `Nom : ${data.get("name")}`,
         `E-mail : ${data.get("email") || "Non renseigné"}`,
-        `Téléphone : ${data.get("phone") || "Non renseigné"}`,
+        `Téléphone : ${senderPhone}`,
         `Objet : ${data.get("subject")}`,
         `Solution : ${data.get("type") || "Non précisée"}`,
         `Projet : ${data.get("message")}`
       ];
       const message = lines.join("\n");
       if (ELIKYA_CONFIG.whatsapp.trim()) {
-        window.open(`https://wa.me/${ELIKYA_CONFIG.whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
-        feedback.textContent = "Votre message a été préparé dans WhatsApp. Vérifiez-le puis envoyez-le.";
+        feedback.replaceChildren(document.createTextNode("Votre message est prêt. Cliquez pour ouvrir WhatsApp, vérifiez-le puis envoyez-le : "));
+        const whatsappLink = document.createElement("a");
+        whatsappLink.href = `https://wa.me/${normalizedWhatsApp()}?text=${encodeURIComponent(message)}`;
+        whatsappLink.target = "_blank";
+        whatsappLink.rel = "noopener noreferrer";
+        whatsappLink.textContent = "Ouvrir WhatsApp";
+        feedback.append(whatsappLink);
+        if (ELIKYA_CONFIG.email.trim()) {
+          feedback.append(document.createTextNode(" · "));
+          const emailLink = document.createElement("a");
+          emailLink.href = `mailto:${ELIKYA_CONFIG.email}?subject=${encodeURIComponent(data.get("subject"))}&body=${encodeURIComponent(message)}`;
+          emailLink.textContent = "ou envoyer par e-mail";
+          feedback.append(emailLink);
+        }
         feedback.className = "form-feedback success";
       } else if (ELIKYA_CONFIG.email.trim()) {
-        window.location.href = `mailto:${ELIKYA_CONFIG.email}?subject=${encodeURIComponent(data.get("subject"))}&body=${encodeURIComponent(message)}`;
-        feedback.textContent = "Votre application e-mail va s'ouvrir avec le message prérempli.";
+        feedback.replaceChildren(document.createTextNode("Votre message est prêt : "));
+        const emailLink = document.createElement("a");
+        emailLink.href = `mailto:${ELIKYA_CONFIG.email}?subject=${encodeURIComponent(data.get("subject"))}&body=${encodeURIComponent(message)}`;
+        emailLink.textContent = "ouvrir votre application e-mail";
+        feedback.append(emailLink);
         feedback.className = "form-feedback success";
       } else {
         feedback.textContent = "Envoi indisponible : configurez d'abord le numéro WhatsApp ou l'adresse e-mail dans app.js.";
@@ -168,7 +254,99 @@ const ELIKYA_CONFIG = {
   topButton.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 
   function safeUrl(url) {
-    try { const parsed = new URL(url, location.href); return ["http:","https:"].includes(parsed.protocol) ? parsed.href : "#"; }
+    try { const parsed = new URL(url); return parsed.protocol === "https:" ? parsed.href : "#"; }
     catch { return "#"; }
+  }
+
+  let phoneInstance = null;
+  function normalizedWhatsApp() { return String(ELIKYA_CONFIG.whatsapp || "").replace(/\D/g, ""); }
+  function normalizedPhone() { return String(ELIKYA_CONFIG.phone || "").replace(/[^\d+]/g, ""); }
+  function contactLink(href, text, external = false) {
+    const link = document.createElement("a");
+    link.href = href;
+    link.textContent = text;
+    if (external) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
+    return link;
+  }
+
+  function socialIcon(name) {
+    const paths = {
+      facebook: '<path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.5V10H7v3h2.9v8h3.6z"/>',
+      instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".8" class="icon-fill"/>',
+      linkedin: '<path d="M5.2 8.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM3.5 10h3.4v10H3.5zM9 10h3.3v1.4h.1a3.6 3.6 0 0 1 3.2-1.7c3.4 0 4 2.2 4 5V20h-3.4v-4.7c0-1.1 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5V20H9z"/>',
+      tiktok: '<path d="M16.6 3c.3 2.1 1.5 3.4 3.4 3.6v3.2a8.6 8.6 0 0 1-3.4-.9v6.2a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.4a2.8 2.8 0 1 0 1.7 2.6V3z"/>',
+      github: '<path d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.2.8-.6v-2.1c-3.2.7-3.9-1.3-3.9-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.2-3-.1-.3-.5-1.5.1-3 0 0 1-.3 3.1 1.2a10.7 10.7 0 0 1 5.6 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.5.2 2.7.1 3 .8.8 1.2 1.8 1.2 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .4.2.7.8.6A11.2 11.2 0 0 0 12 .8z"/>'
+    };
+    return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths[name] || ""}</svg>`;
+  }
+
+  function languageSwitcher(id, withLabel) {
+    const options = languages.map(language => `<option value="${language.code}">${language.flag} ${language.code.toUpperCase()} — ${language.label}</option>`).join("");
+    return `${withLabel ? '<span class="language-label">Langue</span>' : ""}<div class="language-control"><span class="language-current" data-language-summary><span class="language-flag">🇫🇷</span><b>FR</b><span aria-hidden="true">⌄</span></span><select id="language-${id}" data-language-select aria-label="Choisir la langue d’affichage">${options}</select></div><span class="language-status sr-only" data-language-status role="status" aria-live="polite"></span>`;
+  }
+
+  function updateLanguageSummary(code) {
+    const language = languages.find(item => item.code === code) || languages[0];
+    document.querySelectorAll("[data-language-select]").forEach(select => {
+      if (select.value !== language.code) select.value = language.code;
+      const summary = select.parentElement.querySelector("[data-language-summary]");
+      if (summary) summary.innerHTML = `<span class="language-flag">${language.flag}</span><b>${language.code.toUpperCase()}</b><span aria-hidden="true">⌄</span>`;
+    });
+  }
+
+  function chooseLanguage(code) {
+    const language = languages.find(item => item.code === code);
+    if (!language) return;
+    updateLanguageSummary(code);
+    if (code === "fr") {
+      setLanguageStatus("La page est déjà affichée en français.");
+      return;
+    }
+    if (!/^https?:$/.test(location.protocol)) {
+      setLanguageStatus("La traduction Google sera disponible après la mise en ligne du site.");
+      return;
+    }
+    // Le widget officiel est réservé à certains sites non commerciaux ; Google Translate ouvre ici sa traduction du site dans son propre service.
+    const translateUrl = new URL("https://translate.google.com/translate");
+    translateUrl.searchParams.set("sl", "fr");
+    translateUrl.searchParams.set("tl", code);
+    translateUrl.searchParams.set("u", location.href);
+    location.assign(translateUrl.href);
+  }
+
+  function setLanguageStatus(message) {
+    document.querySelectorAll("[data-language-status]").forEach(status => { status.textContent = message; });
+  }
+
+  function loadPhoneSelector(input) {
+    const version = "29.5.11";
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = `https://cdn.jsdelivr.net/npm/intl-tel-input@${version}/dist/css/intlTelInput.css`;
+    document.head.appendChild(stylesheet);
+    const script = document.createElement("script");
+    script.src = `https://cdn.jsdelivr.net/npm/intl-tel-input@${version}/dist/js/intlTelInput.min.js`;
+    script.async = true;
+    script.onload = () => {
+      if (!window.intlTelInput) return;
+      phoneInstance = window.intlTelInput(input, {
+        initialCountry: "cd",
+        countryNameLocale: "fr",
+        countryOrder: ["cd", "us", "fr"],
+        countrySearch: true,
+        separateDialCode: true,
+        countrySelectorMode: "AUTO",
+        loadUtils: () => import(`https://cdn.jsdelivr.net/npm/intl-tel-input@${version}/dist/js/utils.js`)
+      });
+      phoneInstance.promise.catch(() => {
+        const help = document.getElementById("phone-help");
+        if (help) help.textContent = "Le formatage du numéro est indisponible ; vérifiez l’indicatif choisi avant l’envoi.";
+      });
+    };
+    script.onerror = () => {
+      const help = document.getElementById("phone-help");
+      if (help) help.textContent = "Sélecteur de pays indisponible. Ajoutez votre indicatif international, par exemple +243.";
+    };
+    document.head.appendChild(script);
   }
 })();
