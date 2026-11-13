@@ -36,6 +36,12 @@
 .language-control select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0 9px;border:0;border-radius:inherit;appearance:none;background:transparent;color:transparent;font:inherit;cursor:pointer}
 .language-control select option{background-color:#171522;color:#C4B5FD;font-family:inherit;font-size:.9rem}
 .language-control:focus-within{outline:2px solid var(--light);outline-offset:3px}
+.language-unavailable-tooltip{position:absolute;z-index:80;top:calc(100% + 8px);right:0;width:max-content;max-width:min(280px,80vw);padding:8px 11px;border:1px solid #49366F;border-radius:8px;background:#171522;color:#C4B5FD;font-size:.72rem;font-weight:600;line-height:1.45;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.language-control.has-language-tooltip .language-unavailable-tooltip:not([hidden]){display:block}
+.google-translate-element{position:fixed;top:0;left:-10000px;width:1px;height:1px;overflow:hidden;pointer-events:none}
+/* Keep the branded selector in our UI; hide Google's injected top frame and offset only. */
+iframe.goog-te-banner-frame,iframe.VIpgJd-ZVi9od-ORHb-OEVmcd.skiptranslate{display:none!important;visibility:hidden!important}
+html body{top:0!important}
 .language-label{display:block;margin-bottom:10px;color:#C6C5CE;font-size:.78rem;font-weight:700}
 .footer-language .language-control{width:106px;height:34px;min-height:34px;padding:0 8px;border-color:#393347;background:#171522}
 .footer-language .language-current{gap:6px;margin:0!important;color:#C4B5FD!important;font-size:.72rem}
