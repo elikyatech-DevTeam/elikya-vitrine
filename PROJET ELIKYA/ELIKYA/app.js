@@ -15,8 +15,8 @@ const ELIKYA_CONFIG = {
     tiktok: "",
     github: "https://github.com/elikyatech-DevTeam/"
   },
-  // Renseignez les chemins lorsque les applications seront réellement intégrées.
-  // Exemple : "tools/qr/index.html" depuis la racine, ou "../tools/qr/index.html" selon la page.
+  // Destinations des cinq applications actuellement proposées en bêta.
+  // Ces chemins sont relatifs à la page /pages/outils.html.
   tools: {
     qr: "../tools/qr/index.html",
     carte: "../tools/carte/index.html",
@@ -35,6 +35,7 @@ const ELIKYA_CONFIG = {
     ["Accueil", `${base}index.html`, "home"],
     ["Nos solutions", `${pageBase}solutions.html`, "solutions"],
     ["Nos outils", `${pageBase}outils.html`, "tools"],
+    ["Nos réalisations", `${pageBase}realisations.html`, "realisations"],
     ["À propos", `${pageBase}apropos.html`, "about"],
     ["Contact", `${pageBase}contact.html`, "contact"]
   ];
@@ -105,7 +106,7 @@ const ELIKYA_CONFIG = {
           <div class="footer-col"><h3>Contact</h3>${contactLines}</div>
           <div class="footer-col footer-language"><h3>Langue</h3>${languageSwitcher("footer", false)}</div>
         </div>
-        <div class="footer-bottom"><span>© 2026 ELIKYA — Solutions numériques. Tous droits réservés.</span><div class="footer-legal"><a href="${pageBase}mentions-legales.html">Mentions légales</a><a href="${pageBase}confidentialite.html">Confidentialité</a></div></div>
+        <div class="footer-bottom"><span>© ${new Date().getFullYear()} ELIKYA — Solutions numériques. Tous droits réservés.</span><div class="footer-legal"><a href="${pageBase}mentions-legales.html">Mentions légales</a><a href="${pageBase}confidentialite.html">Confidentialité</a></div></div>
       </div>`;
   }
 
@@ -221,6 +222,7 @@ const ELIKYA_CONFIG = {
         `Téléphone : ${senderPhone}`,
         `Objet : ${data.get("subject")}`,
         `Solution : ${data.get("type") || "Non précisée"}`,
+        `Budget indicatif : ${data.get("budget") || "Non précisé"}`,
         `Projet : ${data.get("message")}`
       ];
       const message = lines.join("\n");
@@ -260,14 +262,18 @@ const ELIKYA_CONFIG = {
     });
   }
 
-  // Activation des liens d'outils uniquement lorsque leur véritable page est intégrée.
+  // Je renseigne les destinations depuis une configuration centrale pour les cartes de bêta.
   document.querySelectorAll("[data-tool]").forEach(button => {
     const key = button.dataset.tool;
     const destination = ELIKYA_CONFIG.tools[key];
     if (destination && destination.trim()) {
-      button.disabled = false;
-      button.textContent = "Utiliser l'outil ↗";
-      button.addEventListener("click", () => { window.location.href = destination; });
+      if (button instanceof HTMLAnchorElement) {
+        button.href = destination;
+      } else {
+        button.disabled = false;
+        button.addEventListener("click", () => { window.location.href = destination; });
+      }
+      button.textContent = "Utiliser l’outil ↗";
     }
   });
 

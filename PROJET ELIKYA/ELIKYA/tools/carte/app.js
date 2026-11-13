@@ -228,7 +228,7 @@ function flip(on){$('#card').classList.toggle('flipped',on);$('#bF').classList.t
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
 const toPng=id=>new Promise((ok,ko)=>$(id).toBlob(b=>b?ok(b):ko(new Error('toBlob')),'image/png'));
 async function exportPng(sides){
- try{await refresh();for(const s of sides)dl(await toPng(s==='F'?'#cvF':'#cvB'),`elikya-carte-${slug()}-${s==='F'?'recto':'verso'}.png`);msg('Téléchargement lancé. Autorisez les téléchargements multiples si nécessaire.');}
+ try{await refresh();for(const s of sides)dl(await toPng(s==='F'?'#cvF':'#cvB'),`elikya-carte-${slug()}-${s==='F'?'recto':'verso'}.png`);msg('Téléchargement lancé. Autorisez les téléchargements multiples si nécessaire.');window.ELIKYA_FEEDBACK?.completed('ELIKYA CARTE');}
  catch(e){msg("Échec de l'exportation PNG.",1);}
 }
 function jpg(cv){const t=document.createElement('canvas');t.width=cv.width;t.height=cv.height;const c=t.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,t.width,t.height);c.drawImage(cv,0,0);
@@ -247,13 +247,13 @@ async function exportPdf(){
    obj(b+2,()=>{add(`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jb.length}>>\nstream\n`);add(jb);add('\nendstream');});});
   const xr=len;add('xref\n0 9\n0000000000 65535 f \n');for(let n=1;n<9;n++)add(String(offs[n]).padStart(10,'0')+' 00000 n \n');
   add(`trailer\n<</Size 9/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
-  dl(new Blob(parts,{type:'application/pdf'}),`elikya-carte-${slug()}.pdf`);msg('PDF généré (recto puis verso).');
+    dl(new Blob(parts,{type:'application/pdf'}),`elikya-carte-${slug()}.pdf`);msg('PDF généré (recto puis verso).');window.ELIKYA_FEEDBACK?.completed('ELIKYA CARTE');
  }catch(e){msg("Échec de l'exportation PDF.",1);}
 }
 async function printCard(){
  try{await refresh();const p=$('#printArea');p.textContent='';const T=TYPES[S.type],imgs=[];
   ['#cvF','#cvB'].forEach(id=>{const i=new Image();i.src=$(id).toDataURL('image/png');i.alt='';i.style.width=(T.w*.24)+'pt';p.append(i);imgs.push(i.decode());});
-  await Promise.all(imgs);window.onafterprint=()=>{p.textContent='';};window.print();
+  await Promise.all(imgs);window.onafterprint=()=>{p.textContent='';};window.print();window.ELIKYA_FEEDBACK?.completed('ELIKYA CARTE');
  }catch(e){msg("Impression impossible.",1);}
 }
 async function preview(){

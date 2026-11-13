@@ -4,25 +4,49 @@
 
 La note Git et l’audit d’origine ci-dessous datent du 11 novembre. Depuis, la branche `feature/Ben_contributions` a reçu le commit `68044be`; l’index contient aussi des changements en préparation. Aucun changement de cette reprise n’est envoyé sur GitHub.
 
+### Mise à jour — contenus, outils et réalisations
+
+- **Proposition de valeur :** l’accueil indique maintenant les services (concevoir, déployer et maintenir), les publics (particuliers et organisations) et les zones validées par l’équipe (présentiel à Kinshasa et Goma, ainsi qu’à distance).
+- **Parcours projet et devis :** six étapes sont présentées ; la page Contact précise les éléments à préparer, propose un champ de budget facultatif et annonce un délai de réponse de 1 à 2 jours ouvrables, confirmé par l’équipe.
+- **Nos réalisations :** nouvelle page avec une capture réelle du site vitrine ELIKYA, le contexte, le rôle et des résultats vérifiables. Les repères affichés sont 1 réalisation documentée, 5 domaines présentés et 5 applications bêta présentes dans le dépôt ; ils ne sont pas présentés comme des contrats ou des déploiements clients.
+- **Outils bêta :** les cinq fiches portent le statut « Bêta », ont une destination cliquable et indiquent « Ouvrir la bêta ». Chaque application propose un retour au catalogue et au site vitrine.
+- **Avis :** après une action réussie dans un outil, une invitation non intrusive permet de noter l’expérience. Sans base de données, l’avis est stocké uniquement dans le navigateur local ; il n’est pas transmis à ELIKYA et n’est pas visible par d’autres visiteurs. Une collecte publique nécessitera un backend/service et une modération.
+- **Révision éditoriale :** proposition de valeur et CTA principal harmonisés ; ponctuation, accents et casse corrigés pour les formulations relevées. La graphie des noms de l’équipe reste conforme aux graphies choisies par le propriétaire ; la bio de Vianney demeure explicitement en attente de validation.
+- **Navigation responsive :** à la suite de l’ajout de « Nos réalisations », l’en-tête bascule vers le menu hamburger aux largeurs intermédiaires afin d’éviter la coupure des libellés.
+
+#### Exemples de fautes ou formulations génériques relevées et traitement
+
+| Texte initial | Correction ou traitement |
+| --- | --- |
+| « Paasionné par l'informatique et les numeriques, je me specialise… » | « Je suis passionné par l’informatique et le numérique. Je me spécialise… » |
+| « A travers ELIKYA… solutions numeriques… » | Reformulé avec accents et une phrase complète décrivant l’objectif de proposer des solutions utiles et accessibles. |
+| « Obed-LUHEMBWE, parcours, expérience, compétences et vision personnelle. » | Placeholder remplacé par une biographie rédigée à partir des informations déjà présentes. |
+| « [Petite présentation à compléter] » | Remplacé par « Biographie à ajouter après validation par la personne concernée », sans inventer d’informations sur Vianney. |
+| « Développeur logiciel & Entrepreneur numérique » | « Développeur logiciel et entrepreneur numérique. » |
+| « Chargé du Marketing & visibilité » | « Chargé du marketing et de la visibilité ». |
+| « Application en préparation » / « Intégration à venir » (sur des liens déjà configurés) | Remplacé par le statut « Bêta » et l’action « Ouvrir la bêta ». |
+| « Démarrer une discussion » / « Nous contacter » pour l’action principale | Harmonisé vers « Demander un devis » ; les libellés spécifiques restent secondaires. |
+
 ### Déjà corrigé et vérifié
 
 - **Contact :** coordonnées WhatsApp normalisées, liens `tel:`/`mailto:`, sélecteur pays recherchable, message prérempli dans le chat ELIKYA et solution de secours si la fenêtre est bloquée.
 - **Anti-spam de base :** honeypot invisible et délai minimal ; protection uniquement côté navigateur, donc insuffisante seule contre des bots déterminés.
 - **Traduction :** widget Google chargé à la demande, langues synchronisées et mémorisées, retour au français, barre et avis Google masqués ; anglais, swahili et lingala testés localement. L’éligibilité du site commercial au widget gratuit reste à confirmer auprès de Google.
-- **Responsive :** champs téléphone/objet alignés sur bureau/tablette et empilés sur petit écran, orbites du hero contenues, images et cartes d’équipe adaptatives ; contrôle des 12 pages à 84 combinaisons de viewport sans débordement horizontal.
-- **Vérifications :** 12 pages avec titre, langue HTML et `<main>` ; six scripts syntaxiquement valides ; liens, ancres et ressources locales vérifiés sans référence manquante.
+- **Responsive :** champs téléphone/objet alignés sur bureau/tablette et empilés sur petit écran, orbites du hero contenues, images et cartes d’équipe adaptatives ; contrôle antérieur des 12 pages à 84 combinaisons de viewport, puis contrôle visuel de la nouvelle page et du menu intermédiaire.
+- **Vérifications de cette mise à jour :** 13 pages HTML dans le site/outils ; huit scripts JavaScript passés à `node --check` ; les cinq liens d’outils et leurs retours au catalogue ont été ouverts dans le navigateur local.
 - **Outils testés :** calculatrice `1 + 3 = 4` et génération d’un QR code texte ; données de test retirées de l’historique.
 - **Page À propos :** historique réécrit selon la formulation approuvée, avec une mention de la RDC et du continent africain ; biographie de Ben adaptée au ton d’une jeune startup.
 - **Sélecteur de langue :** drapeaux ajoutés dans les dix options, et drapeau + code ISO dans la langue active ; tooltip vide du footer masqué.
 
 ### Recommandations toujours ouvertes
 
-- **P0 — Confiance/publication :** remplacer les biographies et textes provisoires (dont Vianney) ; compléter et faire vérifier les mentions légales et les informations éditeur/hébergeur.
-- **P0 — Outils :** harmoniser les statuts « en préparation », les boutons actifs et le texte de la page Outils ; confirmer leur disponibilité sur l’hébergement.
-- **P1 — Offre :** préciser publics, prestations, étapes de réalisation et exemples vérifiables ; le discours commercial reste général.
+- **P0 — Confiance/publication :** faire valider les biographies et rôles (notamment celle de Vianney) ; compléter et faire vérifier les mentions légales et les informations éditeur/hébergeur.
+- **P0 — Outils :** les cinq parcours locaux sont désormais indiqués comme bêta et reliés ; tester les cinq destinations sur l’hébergement réel avant de communiquer leur disponibilité publique.
+- **P1 — Réalisations :** la vitrine ELIKYA est la première réalisation documentée ; ajouter d’autres projets uniquement avec contexte, rôle et résultats vérifiables, sans transformer le compteur de domaines en nombre de clients.
+- **P1 — Avis :** les avis sont conservés localement pour cette version sans backend ; une visibilité entre visiteurs nécessite un stockage partagé, une politique de confidentialité et une modération.
 - **P1 — Confidentialité/sécurité :** décrire le stockage, l’export et la suppression outil par outil ; renforcer la validation des imports JSON d’ELIKYA FACTURE.
 - **P2 — Accessibilité :** lien « Aller au contenu », `aria-current`, relations ARIA du menu, focus clavier cohérent et tests lecteur d’écran/clavier.
-- **P2 — Finitions :** type MIME des favicons PNG, ancienne référence de logo dans CALCUL, année de pied de page et tests navigateur automatisés.
+- **P2 — Finitions :** type MIME des favicons PNG, ancienne référence de logo dans CALCUL et tests navigateur automatisés. L’année du pied de page est maintenant générée automatiquement.
 
 ### Recommandations ajoutées
 
@@ -144,7 +168,7 @@ Revue des pages, scripts et styles du site vitrine et des cinq outils, contrôle
 
 1. Confirmer les coordonnées et profils sociaux officiels, puis tester le contact sur des téléphones réels.
 2. Retirer les placeholders, relire la page À propos et finaliser les mentions légales.
-3. Aligner les statuts des outils avec leurs boutons et leur disponibilité réelle en production.
+3. Vérifier les cinq liens bêta sur l’hébergement de production et corriger toute différence avec le test local.
 4. Détailler les données locales de chaque outil et renforcer l’import JSON de FACTURE.
 5. Terminer l’audit d’accessibilité et tester avec zoom 200 %, clavier et lecteur d’écran.
 6. Vérifier l’éligibilité Google Website Translator pour le site commercial avant publication.
@@ -157,4 +181,4 @@ Revue des pages, scripts et styles du site vitrine et des cinq outils, contrôle
 - Le menu mobile met à jour `aria-expanded`, et le site prend en compte `prefers-reduced-motion`.
 - Plusieurs outils indiquent que les données restent sur l’appareil ; FACTURE échappe déjà plusieurs champs rendus et gère les erreurs de stockage.
 
-**Conclusion :** le contact, le responsive, l’histoire, la bio de Ben et les sélecteurs de langue ont reçu les corrections demandées. Restent prioritaires les informations légales et biographies provisoires, la cohérence de disponibilité des outils, la documentation des données locales, la validation de l’import FACTURE et l’accessibilité. Les changements de cette reprise restent locaux et non poussés.
+**Conclusion mise à jour :** le contact, le responsive, la proposition de valeur, le parcours de devis, la page Réalisations, les statuts bêta, les liens retour des outils et les invitations d’avis locaux sont maintenant implémentés. Restent à valider les biographies et mentions légales, la disponibilité des liens sur l’hébergement réel, l’éventuel stockage partagé des avis, la documentation détaillée des données locales, l’import FACTURE et l’accessibilité. Les modifications de cette session restent locales et non poussées.

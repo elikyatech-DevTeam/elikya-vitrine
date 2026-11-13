@@ -1,8 +1,8 @@
 'use strict';
 /* ELIKYA QR — app.js
-   Aucun serveur, aucune bibliothèque externe : l'encodeur QR est intégré ci-dessous.
-   Pour afficher le lien « Tous les outils ELIKYA », renseignez son adresse ici : */
-const ELIKYA_TOOLS_URL = '';
+  Aucun serveur, aucune bibliothèque externe : l'encodeur QR est intégré ci-dessous.
+  Lien relatif vers la liste des outils, affiché dans l'en-tête. */
+const ELIKYA_TOOLS_URL = '../../pages/outils.html';
 
 /* ============================================================
    1. ENCODEUR QR (norme ISO 18004, mode octets UTF-8, versions 1-40)
@@ -372,6 +372,7 @@ function update(save) {
   $('metaType').textContent = TYPES[curType].label + ' :'; $('metaDesc').textContent = built.desc;
   enableActions(true); setStatus('QR code prêt.', 'ok');
   if (save) addHistory(vals, o, built.desc);
+  if (save) window.ELIKYA_FEEDBACK?.completed('ELIKYA QR');
   return true;
 }
 

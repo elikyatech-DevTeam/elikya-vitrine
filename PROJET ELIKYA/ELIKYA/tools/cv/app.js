@@ -198,12 +198,12 @@ async function doPdf(){if(!exportOK())return;const btn=$('#btnPdf');btn.disabled
  try{await loadLib().catch(()=>{throw new Error("Bibliothèque PDF indisponible : connectez-vous à Internet ou placez html2pdf.bundle.min.js dans le dossier assets/. Vous pouvez aussi utiliser « Imprimer » puis « Enregistrer en PDF ».")});
   const el=buildCV(cv);box=offscreen(el);const H=el.offsetHeight,one=H<=PAGE;if(one)el.style.minHeight=(PAGE-2)+'px';
   await window.html2pdf().set({margin:one?0:[12,0,12,0],filename:fname(),image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:W},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.item','.sec h2']}}).from(el).save();
-  toast('PDF téléchargé : '+fname())}
+  toast('PDF téléchargé : '+fname());window.ELIKYA_FEEDBACK?.completed('ELIKYA CV')}
  catch(e){toast('Échec de l’exportation PDF. '+(e&&e.message&&e.message.length<260?e.message:'Essayez « Imprimer » puis « Enregistrer en PDF ».'),1)}
  finally{if(box)box.remove();btn.disabled=false;btn.textContent='Télécharger PDF'}}
 function doPrint(){if(!exportOK())return;const el=buildCV(cv),c=offscreen(el),H=el.offsetHeight;c.remove();const one=H<=PAGE;if(one)el.style.minHeight=(PAGE-3)+'px';
  $('#pgstyle').textContent=`@page{size:A4;margin:${one?'0':'12mm 0'}}`;const pr=$('#printRoot');pr.replaceChildren(el);document.body.classList.add('printing');
- const done=()=>{document.body.classList.remove('printing');pr.replaceChildren();window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{try{window.print()}catch(e){done();toast('Impression impossible.',1)}},60)}
+ const done=()=>{document.body.classList.remove('printing');pr.replaceChildren();window.removeEventListener('afterprint',done);window.ELIKYA_FEEDBACK?.completed('ELIKYA CV')};window.addEventListener('afterprint',done);setTimeout(()=>{try{window.print()}catch(e){done();toast('Impression impossible.',1)}},60)}
 /* ---------- galeries, CV enregistrés, conseils ---------- */
 const SAMPLE={personal:{name:'Prénom NOM',title:'Titre professionnel',city:'Ville, Pays',phone:'+000 000 000 000',email:'exemple@mail.com',birth:'1998-01-15'},photo:'',summary:'Résumé professionnel en quelques lignes pour présenter votre profil.',
 exp:[{company:'Entreprise',role:'Poste occupé',place:'Ville',start:'2022-01',end:'',current:true,desc:'Missions et responsabilités.'},{company:'Autre entreprise',role:'Poste',place:'Ville',start:'2020-01',end:'2021-12',current:false,desc:'Réalisations principales.'}],
