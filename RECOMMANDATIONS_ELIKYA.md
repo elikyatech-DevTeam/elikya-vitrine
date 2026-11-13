@@ -8,9 +8,10 @@ La note Git et l’audit d’origine ci-dessous datent du 11 novembre. Depuis, l
 
 - **Proposition de valeur :** l’accueil indique maintenant les services (concevoir, déployer et maintenir), les publics (particuliers et organisations) et les zones validées par l’équipe (présentiel à Kinshasa et Goma, ainsi qu’à distance).
 - **Parcours projet et devis :** six étapes sont présentées ; la page Contact précise les éléments à préparer, propose un champ de budget facultatif et annonce un délai de réponse de 1 à 2 jours ouvrables, confirmé par l’équipe.
-- **Nos réalisations :** nouvelle page avec une capture réelle du site vitrine ELIKYA, le contexte, le rôle et des résultats vérifiables. Les repères affichés sont 1 réalisation documentée, 5 domaines présentés et 5 applications bêta présentes dans le dépôt ; ils ne sont pas présentés comme des contrats ou des déploiements clients.
-- **Outils bêta :** les cinq fiches portent le statut « Bêta », ont une destination cliquable et indiquent « Ouvrir la bêta ». Chaque application propose un retour au catalogue et au site vitrine.
-- **Avis :** après une action réussie dans un outil, une invitation non intrusive permet de noter l’expérience. Sans base de données, l’avis est stocké uniquement dans le navigateur local ; il n’est pas transmis à ELIKYA et n’est pas visible par d’autres visiteurs. Une collecte publique nécessitera un backend/service et une modération.
+- **Nos réalisations :** nouvelle page avec une capture réelle du site vitrine ELIKYA, affichée sans zoom/cadrage agressif, ainsi que son contexte, le rôle et des résultats vérifiables. Les repères sont 1 réalisation documentée, 5 domaines présentés et 5 outils prêts à l’emploi dans le dépôt ; ils ne représentent pas des contrats ou des déploiements clients.
+- **Outils :** les cinq fiches affichent « Prêt à l’emploi » et « Utiliser l’outil ». Chaque application propose un lien explicite « Retour au site ELIKYA » et un accès au catalogue.
+- **Avis :** le formulaire commun s’ouvre depuis l’invitation au démarrage des outils ou le bouton « Envoyer mon avis ». Il requiert une note et les détails, accepte un contact facultatif, inclut un honeypot, et prépare un message pour WhatsApp ou e-mail. Aucun avis n’est stocké ou publié sans envoi ; il n’y a donc pas de base de données ni de liste locale d’avis.
+- **Traduction :** j’ai testé le changement vers l’anglais sur les huit pages de la vitrine (accueil et sept pages) ; le texte et l’attribut `lang` ont été traduits/synchronisés sur chacune dans le navigateur. Les cinq outils autonomes ne chargent pas le sélecteur commun de traduction. Google Translate reste un service externe et peut prendre quelques secondes.
 - **Révision éditoriale :** proposition de valeur et CTA principal harmonisés ; ponctuation, accents et casse corrigés pour les formulations relevées. La graphie des noms de l’équipe reste conforme aux graphies choisies par le propriétaire ; la bio de Vianney demeure explicitement en attente de validation.
 - **Navigation responsive :** à la suite de l’ajout de « Nos réalisations », l’en-tête bascule vers le menu hamburger aux largeurs intermédiaires afin d’éviter la coupure des libellés.
 
@@ -24,7 +25,7 @@ La note Git et l’audit d’origine ci-dessous datent du 11 novembre. Depuis, l
 | « [Petite présentation à compléter] » | Remplacé par « Biographie à ajouter après validation par la personne concernée », sans inventer d’informations sur Vianney. |
 | « Développeur logiciel & Entrepreneur numérique » | « Développeur logiciel et entrepreneur numérique. » |
 | « Chargé du Marketing & visibilité » | « Chargé du marketing et de la visibilité ». |
-| « Application en préparation » / « Intégration à venir » (sur des liens déjà configurés) | Remplacé par le statut « Bêta » et l’action « Ouvrir la bêta ». |
+| « Application en préparation » / « Intégration à venir » (sur des liens déjà configurés) | Remplacé par « Prêt à l’emploi » et « Utiliser l’outil ». |
 | « Démarrer une discussion » / « Nous contacter » pour l’action principale | Harmonisé vers « Demander un devis » ; les libellés spécifiques restent secondaires. |
 
 ### Déjà corrigé et vérifié
@@ -41,9 +42,10 @@ La note Git et l’audit d’origine ci-dessous datent du 11 novembre. Depuis, l
 ### Recommandations toujours ouvertes
 
 - **P0 — Confiance/publication :** faire valider les biographies et rôles (notamment celle de Vianney) ; compléter et faire vérifier les mentions légales et les informations éditeur/hébergeur.
-- **P0 — Outils :** les cinq parcours locaux sont désormais indiqués comme bêta et reliés ; tester les cinq destinations sur l’hébergement réel avant de communiquer leur disponibilité publique.
+- **P0 — Outils :** les cinq applications sont indiquées comme prêtes et les destinations locales testées ; confirmer que les mêmes chemins fonctionnent sur l’hébergement réel.
+- **P1 — Traduction des outils :** décider si les interfaces autonomes doivent elles aussi proposer un sélecteur multilingue ; aujourd’hui le sélecteur Google ne concerne que les pages de la vitrine.
 - **P1 — Réalisations :** la vitrine ELIKYA est la première réalisation documentée ; ajouter d’autres projets uniquement avec contexte, rôle et résultats vérifiables, sans transformer le compteur de domaines en nombre de clients.
-- **P1 — Avis :** les avis sont conservés localement pour cette version sans backend ; une visibilité entre visiteurs nécessite un stockage partagé, une politique de confidentialité et une modération.
+- **P1 — Avis :** le formulaire ouvre le canal choisi par la personne ; si l’équipe souhaite une publication partagée, ajouter ultérieurement un stockage, une politique de confidentialité et une modération.
 - **P1 — Confidentialité/sécurité :** décrire le stockage, l’export et la suppression outil par outil ; renforcer la validation des imports JSON d’ELIKYA FACTURE.
 - **P2 — Accessibilité :** lien « Aller au contenu », `aria-current`, relations ARIA du menu, focus clavier cohérent et tests lecteur d’écran/clavier.
 - **P2 — Finitions :** type MIME des favicons PNG, ancienne référence de logo dans CALCUL et tests navigateur automatisés. L’année du pied de page est maintenant générée automatiquement.
@@ -90,13 +92,9 @@ Revue des pages, scripts et styles du site vitrine et des cinq outils, contrôle
 
 #### 3. Afficher l’état réel des outils et éviter toute promesse contradictoire
 
-**Constats :** les cinq cartes indiquent « Application en préparation » et « Intégration à venir », alors que les destinations sont renseignées dans la configuration centrale et que le script active les boutons. Cela donne deux informations contraires au visiteur. ELIKYA QR masque également son lien de retour vers la liste des outils tant que son URL reste vide. Voir [page Outils](PROJET%20ELIKYA/ELIKYA/pages/outils.html#L8-L13), [configuration des outils](PROJET%20ELIKYA/ELIKYA/app.js#L18-L26), [activation des boutons](PROJET%20ELIKYA/ELIKYA/app.js#L142-L151) et [ELIKYA QR](PROJET%20ELIKYA/ELIKYA/tools/qr/app.js#L5).
+**Constats initiaux — corrigés localement :** les cartes sont maintenant marquées « Prêt à l’emploi », leurs liens portent « Utiliser l’outil » et chaque application affiche un retour explicite au site ELIKYA. Voir [page Outils](PROJET%20ELIKYA/ELIKYA/pages/outils.html) et les en-têtes des cinq outils.
 
-**À faire :**
-- Pour chaque application, décider si elle est réellement publiée, en bêta ou en préparation ; faire correspondre le libellé, le bouton et la destination à cet état.
-- Tester les cinq liens depuis le site hébergé, pas uniquement en local.
-- Ajouter dans chaque outil un retour visible vers la vitrine ou la liste des outils.
-- Indiquer brièvement les prérequis, limites et données conservées pour les outils qui traitent des informations personnelles ou financières.
+**À faire :** tester les cinq liens depuis le site hébergé, pas uniquement en local, et confirmer que les destinations restent valides en production. Maintenir les avertissements de conservation locale pour les outils qui traitent des informations personnelles ou financières.
 
 #### 4. Corriger le débordement horizontal sur les largeurs intermédiaires et mobiles
 
@@ -168,7 +166,7 @@ Revue des pages, scripts et styles du site vitrine et des cinq outils, contrôle
 
 1. Confirmer les coordonnées et profils sociaux officiels, puis tester le contact sur des téléphones réels.
 2. Retirer les placeholders, relire la page À propos et finaliser les mentions légales.
-3. Vérifier les cinq liens bêta sur l’hébergement de production et corriger toute différence avec le test local.
+3. Vérifier les cinq liens des outils sur l’hébergement de production et corriger toute différence avec le test local.
 4. Détailler les données locales de chaque outil et renforcer l’import JSON de FACTURE.
 5. Terminer l’audit d’accessibilité et tester avec zoom 200 %, clavier et lecteur d’écran.
 6. Vérifier l’éligibilité Google Website Translator pour le site commercial avant publication.
@@ -181,4 +179,4 @@ Revue des pages, scripts et styles du site vitrine et des cinq outils, contrôle
 - Le menu mobile met à jour `aria-expanded`, et le site prend en compte `prefers-reduced-motion`.
 - Plusieurs outils indiquent que les données restent sur l’appareil ; FACTURE échappe déjà plusieurs champs rendus et gère les erreurs de stockage.
 
-**Conclusion mise à jour :** le contact, le responsive, la proposition de valeur, le parcours de devis, la page Réalisations, les statuts bêta, les liens retour des outils et les invitations d’avis locaux sont maintenant implémentés. Restent à valider les biographies et mentions légales, la disponibilité des liens sur l’hébergement réel, l’éventuel stockage partagé des avis, la documentation détaillée des données locales, l’import FACTURE et l’accessibilité. Les modifications de cette session restent locales et non poussées.
+**Conclusion mise à jour :** le contact, le responsive, la proposition de valeur, le parcours de devis, la page Réalisations, les statuts prêts à l’emploi, les liens retour explicites des outils et le formulaire d’avis envoyé par le visiteur sont implémentés. La traduction a été testée sur les huit pages de la vitrine, mais pas dans les cinq outils autonomes. Restent à valider les biographies et mentions légales, les liens de production, la documentation des données locales, l’import FACTURE et l’accessibilité. Les modifications de cette session restent locales et non poussées.

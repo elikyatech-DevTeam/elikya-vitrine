@@ -15,7 +15,7 @@ const ELIKYA_CONFIG = {
     tiktok: "",
     github: "https://github.com/elikyatech-DevTeam/"
   },
-  // Destinations des cinq applications actuellement proposées en bêta.
+  // Destinations des cinq outils ELIKYA prêts à l’emploi.
   // Ces chemins sont relatifs à la page /pages/outils.html.
   tools: {
     qr: "../tools/qr/index.html",
@@ -25,6 +25,7 @@ const ELIKYA_CONFIG = {
     facture: "../tools/facture/index.html"
   }
 };
+window.ELIKYA_FEEDBACK_EMAIL = ELIKYA_CONFIG.email;
 
 (() => {
   const page = document.body.dataset.page || "home";
@@ -262,7 +263,7 @@ const ELIKYA_CONFIG = {
     });
   }
 
-  // Je renseigne les destinations depuis une configuration centrale pour les cartes de bêta.
+  // Je renseigne les destinations depuis une configuration centrale pour les cartes des outils.
   document.querySelectorAll("[data-tool]").forEach(button => {
     const key = button.dataset.tool;
     const destination = ELIKYA_CONFIG.tools[key];
@@ -424,6 +425,7 @@ const ELIKYA_CONFIG = {
       const combo = document.querySelector(".goog-te-combo");
       const shouldReloadOriginal = activeLanguage !== "fr" || getSavedLanguage() !== "fr" || Boolean(combo?.value);
       activeLanguage = "fr";
+      document.documentElement.lang = "fr";
       updateLanguageSummary("fr");
       try { localStorage.removeItem(LANGUAGE_STORAGE_KEY); } catch { /* stockage privé ou bloqué */ }
       setGoogleTranslateCookie("fr");
@@ -448,6 +450,7 @@ const ELIKYA_CONFIG = {
         combo.value = supportedOption.value;
         combo.dispatchEvent(new Event("change", { bubbles: true }));
         activeLanguage = language.code;
+        document.documentElement.lang = language.code;
         updateLanguageSummary(activeLanguage);
         saveLanguage(activeLanguage);
         setGoogleTranslateCookie(activeLanguage);
