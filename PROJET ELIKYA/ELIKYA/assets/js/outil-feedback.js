@@ -1,5 +1,6 @@
 (() => {
-  const WHATSAPP_NUMBER = "243987937181";
+  // Les outils autonomes ne chargent pas app.js ; je garde donc leur numéro configuré en secours.
+  const WHATSAPP_NUMBER = window.ELIKYA_FEEDBACK_WHATSAPP || "243987937181";
   const EMAIL_ADDRESS = window.ELIKYA_FEEDBACK_EMAIL || "elikyatech00@gmail.com";
   const toolName = (document.title.split("—")[0] || "Outil ELIKYA").trim();
   let promptNode = null;
@@ -156,6 +157,8 @@
   }
 
   function sendReview(channel) {
+    // Je ne sauvegarde ni ne publie l’avis : je prépare un lien externe et laisse l’utilisateur
+    // vérifier puis confirmer lui-même l’envoi dans WhatsApp ou son application e-mail.
     const form = dialogNode.querySelector("form");
     const rating = Number(form.elements.rating.value);
     const comment = form.elements.comment.value.trim();
@@ -182,6 +185,10 @@
       contact ? `Contact facultatif : ${contact}` : "Contact : non renseigné"
     ].join("\n");
     if (channel === "whatsapp") {
+      if (!WHATSAPP_NUMBER.trim()) {
+        form.querySelector(".feedback-status").textContent = "L’envoi WhatsApp n’est pas configuré. Choisissez l’envoi par e-mail.";
+        return;
+      }
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
       form.querySelector(".feedback-status").textContent = "WhatsApp s’ouvre avec votre avis. Vérifiez le message puis confirmez son envoi dans WhatsApp.";
       return;

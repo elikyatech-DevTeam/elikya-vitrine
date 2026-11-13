@@ -1,8 +1,39 @@
 # Audit et recommandations — site vitrine ELIKYA
 
-## Mise à jour du suivi — 13 novembre 2026
+## État final du lot — 13 novembre 2026
 
-La note Git et l’audit d’origine ci-dessous datent du 11 novembre. Depuis, la branche `feature/Ben_contributions` a reçu le commit `68044be`; l’index contient aussi des changements en préparation. Aucun changement de cette reprise n’est envoyé sur GitHub.
+Revue finale effectuée sur `feature/Ben_contributions`, comparée à `main` (`6b47872`). Le lot comprend les sept commits actuellement sur la branche et les derniers changements de travail décrits ci-dessous. Aucun changement de travail non commité n’a été inclus dans un commit ou poussé lors de cette revue.
+
+### Résumé des contributions — une ligne par contribution
+
+- `feat(contact): fiabiliser le formulaire et les coordonnées` — liens WhatsApp/e-mail/téléphone, sélecteur téléphonique recherchable, validation du numéro, sujet prérempli, message de contact et honeypot avec délai minimal.
+- `feat(i18n): ajouter Google Translate et les sélecteurs de langue` — choix personnalisé avec drapeaux SVG, ordre des langues, mémorisation, restauration, retour au français et test de l’anglais sur les huit pages de la vitrine.
+- `docs(privacy): documenter les flux externes` — précisions sur WhatsApp/e-mail, le sélecteur téléphonique tiers, Google Translate et le stockage local des outils.
+- `fix(responsive): adapter formulaires, images, équipe et navigation` — champs Contact, images et cartes d’équipe adaptatifs, débordements contenus et menu hamburger aux largeurs intermédiaires.
+- `feat(content): préciser l’offre et le parcours de devis` — proposition de valeur, publics, zones d’intervention, six étapes projet, informations à préparer et délai de réponse confirmé de 1 à 2 jours ouvrables.
+- `feat(portfolio): publier la page Nos réalisations` — capture réelle du site vitrine, contexte, rôle, résultats vérifiables, compteurs descriptifs et commentaire expliquant comment ajouter une réalisation.
+- `feat(tools): présenter les cinq outils prêts à l’emploi` — statuts et boutons cohérents, destinations locales, retours explicites vers le site ELIKYA et le catalogue.
+- `feat(feedback): envoyer les avis par WhatsApp ou e-mail` — formulaire commun avec étoiles, détail obligatoire, contact facultatif et honeypot ; aucune base locale ou publication automatique.
+- `fix(about): corriger biographies et présentation de l’équipe` — corrections de langue, noms Obed LUHEMBWE et Vianney FAZILA, biographies à valider et liens portfolio restylés.
+- `docs(audit): maintenir les recommandations et les limites` — fautes initiales, tests effectués, risques restants et validations de production consignés dans ce fichier.
+
+### Vérifications finales exécutées
+
+- Comparaison Git : 7 commits au-dessus de `main`, branche à jour avec son upstream au début de la revue ; changements de travail non commités présents séparément.
+- `node --check` sur les 8 scripts JavaScript du site et des outils ; `git diff --check` sur les changements finaux.
+- Navigation locale dans le navigateur vers les cinq applications et vérification de leurs liens de retour.
+- Traduction Google vers l’anglais vérifiée sur l’accueil et les sept pages de la vitrine ; retour au français et persistance vérifiés. Les outils autonomes ne chargent pas le sélecteur commun.
+- Formulaire d’avis vérifié : ouverture, cinq étoiles, étiquettes 1/5, champs obligatoires/facultatifs, honeypot, génération du lien WhatsApp et absence d’écriture dans `localStorage`.
+- Aucune demande WhatsApp/e-mail réelle n’a été envoyée ; aucun test navigateur n’a sollicité de destinataire.
+
+### Synthèse finale des points encore à valider
+
+- Vérifier sur l’hébergement réel que les cinq destinations d’outils et les liens de retour fonctionnent ; les tests réalisés ici sont locaux.
+- Faire confirmer les noms, rôles et biographies par les personnes concernées, notamment Obed et Vianney ; compléter également les mentions légales et informations d’hébergement.
+- Vérifier les conditions et l’éligibilité de Google Website Translator avant de s’appuyer sur lui en production ; il s’agit d’un service externe et asynchrone.
+- Décider si les cinq applications autonomes doivent recevoir leur propre système de traduction.
+- Garder à l’esprit que les avis ne sont pas envoyés tant que le visiteur ne valide pas dans WhatsApp ou son application e-mail ; le honeypot seul n’est pas un anti-spam serveur.
+- Terminer les recommandations existantes de validation d’import JSON FACTURE, documentation détaillée du stockage local, audit d’accessibilité et cohérence des favicons.
 
 ### Mise à jour — contenus, outils et réalisations
 

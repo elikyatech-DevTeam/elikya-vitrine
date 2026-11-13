@@ -65,6 +65,7 @@ html body{top:0!important}
 .footer-language .language-menu{top:auto;bottom:calc(100% + 8px)}
 .language-status:not(:empty){display:block;margin-top:7px;color:var(--muted);font-size:.68rem;line-height:1.4}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+/* Je cible ici le DOM généré par intl-tel-input (version fixée dans app.js) ; à revalider si sa version change. */
 .phone-input-row .iti{width:100%}
 .phone-country-label{display:block;color:#C4B5FD;font-size:.72rem;font-weight:700}
 .phone-input-row .iti__country-container{color:#C4B5FD}

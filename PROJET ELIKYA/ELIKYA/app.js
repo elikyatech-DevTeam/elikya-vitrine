@@ -25,7 +25,9 @@ const ELIKYA_CONFIG = {
     facture: "../tools/facture/index.html"
   }
 };
+// Je réutilise ces coordonnées dans le formulaire d’avis partagé pour éviter une seconde configuration divergente.
 window.ELIKYA_FEEDBACK_EMAIL = ELIKYA_CONFIG.email;
+window.ELIKYA_FEEDBACK_WHATSAPP = ELIKYA_CONFIG.whatsapp;
 
 (() => {
   const page = document.body.dataset.page || "home";
@@ -463,6 +465,8 @@ window.ELIKYA_FEEDBACK_EMAIL = ELIKYA_CONFIG.email;
   }
 
   function loadGoogleTranslateWidget(requestedLanguageCode) {
+    // Google injecte lui-même sa liste de langues de façon asynchrone : je partage une seule promesse
+    // entre les clics, observe l'arrivée du sélecteur, puis impose un délai maximal pour libérer l'interface.
     const existingCombo = document.querySelector(".goog-te-combo");
     if (existingCombo?.options.length) return Promise.resolve(existingCombo);
     if (googleTranslatePromise) return googleTranslatePromise;
