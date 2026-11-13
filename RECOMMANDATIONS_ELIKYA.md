@@ -33,7 +33,7 @@ Revue finale effectuée sur `feature/Ben_contributions`, comparée à `main` (`6
 - Vérifier les conditions et l’éligibilité de Google Website Translator avant de s’appuyer sur lui en production ; il s’agit d’un service externe et asynchrone.
 - Décider si les cinq applications autonomes doivent recevoir leur propre système de traduction.
 - Garder à l’esprit que les avis ne sont pas envoyés tant que le visiteur ne valide pas dans WhatsApp ou son application e-mail ; le honeypot seul n’est pas un anti-spam serveur.
-- Terminer les recommandations existantes de validation d’import JSON FACTURE, documentation détaillée du stockage local, audit d’accessibilité et cohérence des favicons.
+- Terminer les recommandations existantes de validation d’import JSON FACTURE, documentation détaillée du stockage local et audit d’accessibilité.
 
 ### Mise à jour — contenus, outils et réalisations
 
@@ -79,7 +79,7 @@ Revue finale effectuée sur `feature/Ben_contributions`, comparée à `main` (`6
 - **P1 — Avis :** le formulaire ouvre le canal choisi par la personne ; si l’équipe souhaite une publication partagée, ajouter ultérieurement un stockage, une politique de confidentialité et une modération.
 - **P1 — Confidentialité/sécurité :** décrire le stockage, l’export et la suppression outil par outil ; renforcer la validation des imports JSON d’ELIKYA FACTURE.
 - **P2 — Accessibilité :** lien « Aller au contenu », `aria-current`, relations ARIA du menu, focus clavier cohérent et tests lecteur d’écran/clavier.
-- **P2 — Finitions :** type MIME des favicons PNG, ancienne référence de logo dans CALCUL et tests navigateur automatisés. L’année du pied de page est maintenant générée automatiquement.
+- **P2 — Finitions :** les favicons et le logo de la section À propos de CALCUL ont été harmonisés et vérifiés ; les tests navigateur automatisés restent à ajouter. L’année du pied de page est générée automatiquement.
 
 ### Recommandations ajoutées
 
@@ -187,11 +187,9 @@ Revue des pages, scripts et styles du site vitrine et des cinq outils, contrôle
 - Formater les scripts et feuilles de style pour faciliter les revues et réduire le risque d’erreurs lors des changements.
 - Générer l’année du pied de page automatiquement plutôt que de devoir la mettre à jour à la main.
 
-#### 12. Finaliser les références au nouveau logo
+#### 12. Finaliser les références au nouveau logo — corrigé dans ce lot
 
-**Constat :** les derniers commits ont ajouté le logo PNG dans la vitrine et les outils, mais les liens favicon continuent d’annoncer un type SVG. ELIKYA CALCUL conserve également l’ancien logo SVG dans son panneau de présentation. Voir [favicon de la vitrine](PROJET%20ELIKYA/ELIKYA/index.html#L9), [favicon de CALCUL](PROJET%20ELIKYA/ELIKYA/tools/calcul/index.html#L9) et [panneau À propos de CALCUL](PROJET%20ELIKYA/ELIKYA/tools/calcul/index.html#L153).
-
-**À faire :** harmoniser les favicons avec le format réellement référencé et vérifier visuellement le logo dans chaque outil, sur onglet et écran haute densité.
+**Correction :** les 13 pages HTML déclarent maintenant le favicon PNG avec son type MIME réel et sa résolution source 595 × 595. Les cinq outils utilisent le même PNG pour l’icône d’onglet et leurs marques d’en-tête ; la section À propos de CALCUL utilise également ce logo au lieu de son ancien SVG. Les six copies PNG (site + outils) ont été comparées et partagent la même empreinte SHA-256. Dans le navigateur, les 13 icônes ont été décodées correctement, et les logos d’en-tête des cinq outils ainsi que le logo de la section À propos de CALCUL ont été visualisés. La source 595 × 595 offre une marge de résolution pour les tailles d’affichage usuelles ; le navigateur intégré permet de vérifier le chargement et le rendu dans la page, mais pas de certifier le rendu de la barre d’onglets native sur un écran physique haute densité.
 
 ## Gains rapides, dans l’ordre
 
