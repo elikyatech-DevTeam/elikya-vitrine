@@ -2,6 +2,7 @@
 <html lang="fr">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Contactez ELIKYA pour discuter de votre projet numérique."><meta name="theme-color" content="#09090F"><title>Contact — ELIKYA</title><link rel="icon" href="../assets/logo/E_logo_04_dynamique.png" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><script src="../app.js" defer></script></head>
 <body data-page="contact">
+<!-- Dans app.js, je génère l'en-tête/le pied de page et j'utilise les attributs data-* ci-dessous comme points d'intégration. -->
 <div id="site-header"></div><main>
 <section class="page-hero container"><span class="eyebrow">RESTONS EN CONTACT</span><h1>Parlons de votre <span class="gradient-text">projet.</span></h1><p class="lead">Une idée, une question ou un besoin précis ? Présentez-nous votre projet. Nous vous répondrons dès que possible.</p></section>
 <section class="section container contact-layout">
@@ -12,12 +13,15 @@
 <div class="contact-detail"><span>⌖</span><div><b>Localisation</b><p data-contact="location">À compléter</p></div></div>
 <div class="social-links"><b>Réseaux sociaux</b><div data-social-links><span>Liens à configurer</span></div></div>
 </aside>
+<!-- Je lis l'id, les name des champs et form-feedback dans app.js pour valider et préparer le message ; je garde ces hooks synchronisés. -->
 <form class="contact-form" id="contact-form">
 <h2>Décrivez votre besoin</h2><p class="form-intro">Les champs marqués d'un astérisque sont obligatoires.</p>
 <div class="form-row"><label>Nom complet *<input name="name" type="text" placeholder="Votre nom" required></label><label>Adresse e-mail<input name="email" type="email" placeholder="vous@exemple.com"></label></div>
+<!-- J'utilise data-phone-input comme point de montage du sélecteur intl-tel-input construit dans app.js. -->
 <div class="form-row contact-details-row"><label class="phone-field-label">Téléphone (facultatif)<div class="phone-input-row" data-phone-input></div><small id="phone-help" class="field-help">Sélectionnez un pays dans la liste ou recherchez son nom ou son indicatif.</small></label><label>Objet de la demande *<input name="subject" id="contact-subject" type="text" placeholder="Ex. Création d'un site web" required></label></div>
 <label>Type de solution recherchée<select name="type"><option value="">Sélectionner une solution</option><option>ELIKYA EDU</option><option>ELIKYA COMMERCE</option><option>ELIKYA ENTREPRISE</option><option>ELIKYA EVENT</option><option>ELIKYA WEB</option><option>Un outil ELIKYA</option><option>Autre demande</option></select></label>
 <label>Description du projet *<textarea name="message" rows="6" placeholder="Expliquez-nous votre besoin, vos objectifs et les fonctionnalités souhaitées..." required></textarea></label>
+<!-- Je vérifie le champ website dans app.js ; je le garde invisible et hors du parcours clavier. -->
 <div class="contact-honeypot notranslate" translate="no" aria-hidden="true"><label for="contact-website">Ne pas remplir ce champ</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
 <button class="btn btn-primary btn-block" type="submit">Envoyer ma demande <span>↗</span></button>
 <p class="form-feedback" id="form-feedback" role="status">WhatsApp s’ouvrira sur la conversation ELIKYA. Vérifiez le message puis appuyez sur Envoyer.</p>

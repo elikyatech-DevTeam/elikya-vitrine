@@ -38,23 +38,27 @@ const ELIKYA_CONFIG = {
     ["À propos", `${pageBase}apropos.html`, "about"],
     ["Contact", `${pageBase}contact.html`, "contact"]
   ];
+  // Je garde cette liste comme source unique pour les deux menus et pour Google Translate.
+  // Je conserve les codes compatibles avec le widget et place les langues dans mon ordre de priorité.
   const languages = [
-    { code: "fr", label: "Français", flag: "🇫🇷" },
-    { code: "en", label: "Anglais", flag: "🇬🇧" },
-    { code: "zh-CN", label: "Chinois mandarin", flag: "🇨🇳" },
-    { code: "hi", label: "Hindi", flag: "🇮🇳" },
-    { code: "es", label: "Espagnol", flag: "🇪🇸" },
-    { code: "ar", label: "Arabe", flag: "🇸🇦" },
-    { code: "bn", label: "Bengali", flag: "🇧🇩" },
-    { code: "pt", label: "Portugais", flag: "🇵🇹" },
-    { code: "sw", label: "Swahili", flag: "🇹🇿" },
-    { code: "ln", label: "Lingala", flag: "🇨🇩" }
+    { code: "fr", label: "Français" },
+    { code: "ln", label: "Lingala" },
+    { code: "sw", label: "Swahili" },
+    { code: "en", label: "Anglais" },
+    { code: "ar", label: "Arabe" },
+    { code: "pt", label: "Portugais" },
+    { code: "zh-CN", label: "Chinois mandarin" },
+    { code: "hi", label: "Hindi" },
+    { code: "es", label: "Espagnol" },
+    { code: "bn", label: "Bengali" }
   ];
   const LANGUAGE_STORAGE_KEY = "elikya_site_language";
   const GOOGLE_TRANSLATE_CONTAINER_ID = "google_translate_element";
   let googleTranslatePromise = null;
   let activeLanguage = "fr";
 
+  // Je génère ici l'en-tête et le pied de page sur toutes les pages ; base/pageBase
+  // me permettent de garder des liens valides depuis la racine comme depuis /pages/.
   const header = document.getElementById("site-header");
   if (header) {
     header.className = "site-header";
@@ -123,6 +127,7 @@ const ELIKYA_CONFIG = {
       el.textContent = value;
     }
   });
+  // Je transforme les URL sociales vides en boutons informatifs plutôt qu'en liens cassés.
   const socialBox = document.querySelector("[data-social-links]");
   if (socialBox) {
     socialBox.innerHTML = Object.entries(ELIKYA_CONFIG.socials).map(([name, url]) => {
@@ -139,16 +144,15 @@ const ELIKYA_CONFIG = {
     }));
   }
 
-  document.querySelectorAll("[data-language-select]").forEach(select => {
-    select.addEventListener("change", () => chooseLanguage(select.value));
-  });
-  document.querySelectorAll("[data-language-select]").forEach(select => updateLanguageSummary(select.value));
+  // Je synchronise les deux menus et restaure le choix enregistré après leur affichage.
   const savedLanguage = getSavedLanguage();
+  updateLanguageSummary(savedLanguage || "fr");
   if (savedLanguage && savedLanguage !== "fr") {
-    updateLanguageSummary(savedLanguage);
     chooseLanguage(savedLanguage, { restore: true });
   }
 
+  // Je crée le champ pays/téléphone dans le point de montage de Contact ; intl-tel-input
+  // ajoute ensuite la recherche de pays, l'indicatif et la validation.
   const phoneHost = document.querySelector("[data-phone-input]");
   if (phoneHost) {
     phoneHost.innerHTML = '<input id="contact-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" aria-describedby="phone-help" placeholder="Votre numéro de téléphone">';
@@ -160,7 +164,8 @@ const ELIKYA_CONFIG = {
   const subject = document.getElementById("contact-subject");
   if (subject && params.get("subject")) subject.value = params.get("subject");
 
-  // Contact : ouverture de WhatsApp ou e-mail seulement si le propriétaire l'a configuré.
+  // Je garde le message dans le navigateur jusqu'au choix explicite de WhatsApp ou de l'e-mail.
+  // J'utilise un honeypot et un délai contre les robots simples, sans prétendre remplacer un backend.
   const form = document.getElementById("contact-form");
   if (form) {
     const formOpenedAt = Date.now();
@@ -312,19 +317,97 @@ const ELIKYA_CONFIG = {
     return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths[name] || ""}</svg>`;
   }
 
+  // Je génère le même sélecteur accessible aux deux emplacements et rends aria-controls unique avec id.
+  // J'utilise un menu HTML personnalisé pour afficher mes drapeaux SVG, contrairement au select natif.
   function languageSwitcher(id, withLabel) {
-    const options = languages.map(language => `<option value="${language.code}">${language.flag} ${language.label}</option>`).join("");
-    return `${withLabel ? '<span class="language-label">Langue</span>' : ""}<div class="language-control notranslate" translate="no"><span class="language-current" data-language-summary aria-hidden="true"><span class="language-flag">🇫🇷</span><b>FR</b><svg class="language-chevron" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg></span><select id="language-${id}" data-language-select aria-label="Choisir la langue du site">${options}</select><span class="language-unavailable-tooltip" data-language-tooltip role="tooltip" hidden></span></div><span class="language-status sr-only" data-language-status role="status" aria-live="polite"></span>`;
+    const options = languages.map(language => `<button class="language-option" type="button" role="option" data-language-option="${language.code}" aria-selected="false">${languageFlagSvg(language.code)}<span>${language.label}</span></button>`).join("");
+    return `${withLabel ? '<span class="language-label">Langue</span>' : ""}<div class="language-control notranslate" translate="no"><button class="language-trigger" type="button" data-language-trigger aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu-${id}" aria-label="Choisir la langue du site"><span class="language-current" data-language-summary aria-hidden="true">${languageFlagSvg("fr")}<b>FR</b></span><svg class="language-chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg></button><div class="language-menu" id="language-menu-${id}" data-language-menu role="listbox" aria-label="Langues disponibles" hidden>${options}</div><span class="language-unavailable-tooltip" data-language-tooltip role="tooltip" hidden></span></div><span class="language-status sr-only" data-language-status role="status" aria-live="polite"></span>`;
   }
 
   function updateLanguageSummary(code) {
     const language = languages.find(item => item.code === code) || languages[0];
-    document.querySelectorAll("[data-language-select]").forEach(select => {
-      if (select.value !== language.code) select.value = language.code;
-      const summary = select.parentElement.querySelector("[data-language-summary]");
-      if (summary) summary.innerHTML = `<span class="language-flag">${language.flag}</span><b>${language.code.toUpperCase()}</b><svg class="language-chevron" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg>`;
-      if (summary) summary.parentElement.setAttribute("data-current-language", language.label);
+    document.querySelectorAll("[data-language-trigger]").forEach(trigger => {
+      const summary = trigger.querySelector("[data-language-summary]");
+      if (summary) summary.innerHTML = `${languageFlagSvg(language.code)}<b>${language.code.toUpperCase()}</b>`;
+      trigger.setAttribute("aria-label", `Langue actuelle : ${language.label}. Choisir une langue`);
+      trigger.parentElement.setAttribute("data-current-language", language.label);
+      trigger.parentElement.querySelectorAll("[data-language-option]").forEach(option => {
+        option.setAttribute("aria-selected", String(option.dataset.languageOption === language.code));
+      });
     });
+  }
+
+  // Je gère le clavier du listbox : flèches, Home/End, Échap, clic extérieur et restitution du focus.
+  function bindLanguageMenus() {
+    document.querySelectorAll("[data-language-trigger]").forEach(trigger => {
+      trigger.addEventListener("click", () => toggleLanguageMenu(trigger));
+    });
+    document.querySelectorAll("[data-language-option]").forEach(option => {
+      option.addEventListener("click", () => {
+        closeLanguageMenus(true);
+        chooseLanguage(option.dataset.languageOption);
+      });
+      option.addEventListener("keydown", event => {
+        const options = [...option.closest("[data-language-menu]").querySelectorAll("[data-language-option]")];
+        const index = options.indexOf(option);
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          options[(index + (event.key === "ArrowDown" ? 1 : -1) + options.length) % options.length].focus();
+        } else if (event.key === "Home" || event.key === "End") {
+          event.preventDefault();
+          options[event.key === "Home" ? 0 : options.length - 1].focus();
+        }
+      });
+    });
+    document.querySelectorAll("[data-language-menu]").forEach(menu => {
+      menu.addEventListener("focusout", () => requestAnimationFrame(() => {
+        if (!menu.contains(document.activeElement)) closeLanguageMenus();
+      }));
+    });
+  }
+
+  function toggleLanguageMenu(trigger) {
+    const menu = trigger.parentElement.querySelector("[data-language-menu]");
+    const open = menu.hidden;
+    closeLanguageMenus();
+    menu.hidden = !open;
+    trigger.setAttribute("aria-expanded", String(open));
+    if (open) menu.querySelector('[aria-selected="true"]')?.focus();
+  }
+
+  function closeLanguageMenus(returnFocus = false) {
+    document.querySelectorAll("[data-language-menu]").forEach(menu => { menu.hidden = true; });
+    document.querySelectorAll("[data-language-trigger]").forEach(trigger => {
+      const wasOpen = trigger.getAttribute("aria-expanded") === "true";
+      trigger.setAttribute("aria-expanded", "false");
+      if (returnFocus && wasOpen) trigger.focus();
+    });
+  }
+
+  bindLanguageMenus();
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".language-control")) closeLanguageMenus();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeLanguageMenus(true);
+  });
+
+  // Je dessine les drapeaux en SVG intégré pour ne dépendre d'aucun fichier ni police emoji externe.
+  function languageFlagSvg(code) {
+    const flags = {
+      fr: '<rect width="10" height="20" fill="#1B3F8B"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ED2939"/>',
+      en: '<rect width="30" height="20" fill="#17316B"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="5"/><path d="M0 0l30 20M30 0L0 20" stroke="#C8102E" stroke-width="2"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="7"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3"/>',
+      "zh-CN": '<rect width="30" height="20" fill="#DE2910"/><path d="m6 3 1 3h3l-2.5 1.8 1 3L6 9l-2.5 1.8 1-3L2 6h3z" fill="#FFDE00"/><circle cx="13" cy="4" r=".8" fill="#FFDE00"/><circle cx="16" cy="7" r=".8" fill="#FFDE00"/><circle cx="16" cy="11" r=".8" fill="#FFDE00"/><circle cx="13" cy="14" r=".8" fill="#FFDE00"/>',
+      hi: '<rect width="30" height="6.67" fill="#FF9933"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.5" fill="none" stroke="#000080" stroke-width=".8"/><circle cx="15" cy="10" r=".5" fill="#000080"/>',
+      es: '<rect width="30" height="5" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/><rect y="15" width="30" height="5" fill="#AA151B"/>',
+      ar: '<rect width="30" height="20" fill="#006C35"/><path d="M7 12h16M8 14h12" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>',
+      bn: '<rect width="30" height="20" fill="#006A4E"/><circle cx="13" cy="10" r="5" fill="#F42A41"/>',
+      pt: '<rect width="12" height="20" fill="#006600"/><rect x="12" width="18" height="20" fill="#FF0000"/><circle cx="12" cy="10" r="3" fill="#FFCC00"/>',
+      sw: '<rect width="30" height="20" fill="#1EB53A"/><path d="M-2 20 30 0" stroke="#FCD116" stroke-width="7"/><path d="M-2 20 30 0" stroke="#000" stroke-width="4"/><path d="M-2 20 30 0" stroke="#00A3DD" stroke-width="1.5"/>',
+      ln: '<rect width="30" height="20" fill="#007FFF"/><path d="M0 17 26 3" stroke="#F7D618" stroke-width="4"/><path d="M0 17 26 3" stroke="#CE1021" stroke-width="2.3"/><path d="m5 3 1 2.5h2.5l-2 1.5.8 2.5L6 8l-2.3 1.5.8-2.5-2-1.5H5z" fill="#F7D618"/>'
+    };
+    const language = languages.find(item => item.code === code);
+    return `<svg class="language-flag-svg" viewBox="0 0 30 20" role="img" aria-label="Drapeau ${language?.label || ""}" focusable="false">${flags[code] || flags.fr}</svg>`;
   }
 
   function chooseLanguage(code, options = {}) {
@@ -481,6 +564,8 @@ const ELIKYA_CONFIG = {
   }
 
   function loadPhoneSelector(input) {
+    // Je charge cette dépendance uniquement sur les pages qui ont le point de montage téléphone.
+    // En cas d'échec du CDN, je laisse une consigne pour saisir le numéro avec son indicatif.
     const version = "29.5.11";
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
