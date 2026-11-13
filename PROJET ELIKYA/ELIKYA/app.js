@@ -39,16 +39,16 @@ const ELIKYA_CONFIG = {
     ["Contact", `${pageBase}contact.html`, "contact"]
   ];
   const languages = [
-    { code: "fr", label: "Français" },
-    { code: "en", label: "Anglais" },
-    { code: "zh-CN", label: "Chinois mandarin" },
-    { code: "hi", label: "Hindi" },
-    { code: "es", label: "Espagnol" },
-    { code: "ar", label: "Arabe" },
-    { code: "bn", label: "Bengali" },
-    { code: "pt", label: "Portugais" },
-    { code: "sw", label: "Swahili" },
-    { code: "ln", label: "Lingala" }
+    { code: "fr", label: "Français", flag: "🇫🇷" },
+    { code: "en", label: "Anglais", flag: "🇬🇧" },
+    { code: "zh-CN", label: "Chinois mandarin", flag: "🇨🇳" },
+    { code: "hi", label: "Hindi", flag: "🇮🇳" },
+    { code: "es", label: "Espagnol", flag: "🇪🇸" },
+    { code: "ar", label: "Arabe", flag: "🇸🇦" },
+    { code: "bn", label: "Bengali", flag: "🇧🇩" },
+    { code: "pt", label: "Portugais", flag: "🇵🇹" },
+    { code: "sw", label: "Swahili", flag: "🇹🇿" },
+    { code: "ln", label: "Lingala", flag: "🇨🇩" }
   ];
   const LANGUAGE_STORAGE_KEY = "elikya_site_language";
   const GOOGLE_TRANSLATE_CONTAINER_ID = "google_translate_element";
@@ -163,10 +163,22 @@ const ELIKYA_CONFIG = {
   // Contact : ouverture de WhatsApp ou e-mail seulement si le propriétaire l'a configuré.
   const form = document.getElementById("contact-form");
   if (form) {
+    const formOpenedAt = Date.now();
     form.addEventListener("submit", async event => {
       event.preventDefault();
       const feedback = document.getElementById("form-feedback");
       const data = new FormData(form);
+      // Honeypot anti-bot : un humain ne voit ni ne remplit ce champ.
+      if (String(data.get("website") || "").trim()) {
+        feedback.textContent = "Votre demande n’a pas pu être préparée. Veuillez réessayer.";
+        feedback.className = "form-feedback error";
+        return;
+      }
+      if (Date.now() - formOpenedAt < 1200) {
+        feedback.textContent = "Veuillez vérifier les champs avant de réessayer.";
+        feedback.className = "form-feedback error";
+        return;
+      }
       // Ouvrir la fenêtre pendant le geste utilisateur évite le blocage après l'attente de validation du téléphone.
       const whatsappWindow = ELIKYA_CONFIG.whatsapp.trim() ? window.open("about:blank", "_blank") : null;
       if (whatsappWindow) whatsappWindow.opener = null;
@@ -301,8 +313,8 @@ const ELIKYA_CONFIG = {
   }
 
   function languageSwitcher(id, withLabel) {
-    const options = languages.map(language => `<option value="${language.code}">${language.code.toUpperCase()} — ${language.label}</option>`).join("");
-    return `${withLabel ? '<span class="language-label">Langue</span>' : ""}<div class="language-control notranslate" translate="no"><span class="language-current" data-language-summary aria-hidden="true"><svg class="language-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>FR</b><svg class="language-chevron" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg></span><select id="language-${id}" data-language-select aria-label="Choisir la langue du site">${options}</select><span class="language-unavailable-tooltip" data-language-tooltip role="tooltip" hidden></span></div><span class="language-status sr-only" data-language-status role="status" aria-live="polite"></span>`;
+    const options = languages.map(language => `<option value="${language.code}">${language.flag} ${language.label}</option>`).join("");
+    return `${withLabel ? '<span class="language-label">Langue</span>' : ""}<div class="language-control notranslate" translate="no"><span class="language-current" data-language-summary aria-hidden="true"><span class="language-flag">🇫🇷</span><b>FR</b><svg class="language-chevron" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg></span><select id="language-${id}" data-language-select aria-label="Choisir la langue du site">${options}</select><span class="language-unavailable-tooltip" data-language-tooltip role="tooltip" hidden></span></div><span class="language-status sr-only" data-language-status role="status" aria-live="polite"></span>`;
   }
 
   function updateLanguageSummary(code) {
@@ -310,7 +322,7 @@ const ELIKYA_CONFIG = {
     document.querySelectorAll("[data-language-select]").forEach(select => {
       if (select.value !== language.code) select.value = language.code;
       const summary = select.parentElement.querySelector("[data-language-summary]");
-      if (summary) summary.innerHTML = `<svg class="language-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>${language.code.toUpperCase()}</b><svg class="language-chevron" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg>`;
+      if (summary) summary.innerHTML = `<span class="language-flag">${language.flag}</span><b>${language.code.toUpperCase()}</b><svg class="language-chevron" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"/></svg>`;
       if (summary) summary.parentElement.setAttribute("data-current-language", language.label);
     });
   }
@@ -332,11 +344,6 @@ const ELIKYA_CONFIG = {
         return;
       }
       setLanguageStatus("La page est déjà affichée en français.");
-      return;
-    }
-    const localDevelopment = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
-    if (location.protocol !== "https:" && !localDevelopment) {
-      showLanguageUnavailable("La traduction Google est disponible sur le site hébergé en HTTPS.");
       return;
     }
     updateLanguageSummary(code);

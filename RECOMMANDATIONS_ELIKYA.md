@@ -1,16 +1,45 @@
 # Audit et recommandations — site vitrine ELIKYA
 
-**Date de l’audit :** 11 novembre 2026  
+## Mise à jour du suivi — 13 novembre 2026
+
+La note Git et l’audit d’origine ci-dessous datent du 11 novembre. Depuis, la branche `feature/Ben_contributions` a reçu le commit `68044be`; l’index contient aussi des changements en préparation. Aucun changement de cette reprise n’est envoyé sur GitHub.
+
+### Déjà corrigé et vérifié
+
+- **Contact :** coordonnées WhatsApp normalisées, liens `tel:`/`mailto:`, sélecteur pays recherchable, message prérempli dans le chat ELIKYA et solution de secours si la fenêtre est bloquée.
+- **Anti-spam de base :** honeypot invisible et délai minimal ; protection uniquement côté navigateur, donc insuffisante seule contre des bots déterminés.
+- **Traduction :** widget Google chargé à la demande, langues synchronisées et mémorisées, retour au français, barre et avis Google masqués ; anglais, swahili et lingala testés localement. L’éligibilité du site commercial au widget gratuit reste à confirmer auprès de Google.
+- **Responsive :** champs téléphone/objet alignés sur bureau/tablette et empilés sur petit écran, orbites du hero contenues, images et cartes d’équipe adaptatives ; contrôle des 12 pages à 84 combinaisons de viewport sans débordement horizontal.
+- **Vérifications :** 12 pages avec titre, langue HTML et `<main>` ; six scripts syntaxiquement valides ; liens, ancres et ressources locales vérifiés sans référence manquante.
+- **Outils testés :** calculatrice `1 + 3 = 4` et génération d’un QR code texte ; données de test retirées de l’historique.
+- **Page À propos :** historique réécrit selon la formulation approuvée, avec une mention de la RDC et du continent africain ; biographie de Ben adaptée au ton d’une jeune startup.
+- **Sélecteur de langue :** drapeaux ajoutés dans les dix options, et drapeau + code ISO dans la langue active ; tooltip vide du footer masqué.
+
+### Recommandations toujours ouvertes
+
+- **P0 — Confiance/publication :** remplacer les biographies et textes provisoires (dont Vianney) ; compléter et faire vérifier les mentions légales et les informations éditeur/hébergeur.
+- **P0 — Outils :** harmoniser les statuts « en préparation », les boutons actifs et le texte de la page Outils ; confirmer leur disponibilité sur l’hébergement.
+- **P1 — Offre :** préciser publics, prestations, étapes de réalisation et exemples vérifiables ; le discours commercial reste général.
+- **P1 — Confidentialité/sécurité :** décrire le stockage, l’export et la suppression outil par outil ; renforcer la validation des imports JSON d’ELIKYA FACTURE.
+- **P2 — Accessibilité :** lien « Aller au contenu », `aria-current`, relations ARIA du menu, focus clavier cohérent et tests lecteur d’écran/clavier.
+- **P2 — Finitions :** type MIME des favicons PNG, ancienne référence de logo dans CALCUL, année de pied de page et tests navigateur automatisés.
+
+### Recommandations ajoutées
+
+- Ajouter une limitation de fréquence côté serveur/service si le honeypot ne suffit pas ; ne pas présenter le honeypot seul comme protection anti-spam forte.
+- Revalider après toute mise à jour Google que ses cadres de traduction restent masqués ; le DOM Google n’est pas une API stable et son widget gratuit peut être soumis à des critères d’éligibilité.
+
+**Mise à jour :** 13 novembre 2026
 **Version examinée pour l’audit :** `main` (`6b47872`)  
-**Branche de travail actuelle :** `feature/Ben_contributions` (`6b47872`)  
+**Branche de travail actuelle :** `feature/Ben_contributions` (`68044be`)
 **Dépôt GitHub :** `origin/elikya-vitrine`  
 **Dernier `main` récupéré :** `6b47872`
 
 ## Périmètre et état Git
 
-Les références GitHub ont été actualisées et `main` a été synchronisée depuis `origin/main` (`6b47872`). L’audit a été réalisé sur cette version à jour. La branche de travail existe sous le nom exact `feature/Ben_contributions` (et non `featute/Ben_contributions`) ; elle a ensuite été mise à niveau par fast-forward depuis `main`. Elle pointe maintenant sur le même commit `6b47872` que `main`, ce qui intègre localement les dernières modifications de l’entreprise sans créer de commit de fusion. Aucun push n’a été effectué : cette branche locale est en avance de trois commits sur `origin/feature/Ben_contributions`. Ce fichier de recommandations reste non suivi par Git.
+L’audit initial a été réalisé sur `main` (`6b47872`). La branche de travail porte le nom exact `feature/Ben_contributions` et contient depuis le commit `68044be` les mises à jour locales de l’interface et du contact. Aucune des modifications décrites ci-dessous n’est poussée par cette session. Les vérifications ne valent pas validation de la mise en production ni avis juridique.
 
-Revue des pages, scripts et styles du site vitrine et de quelques outils, plus contrôle visuel de la page d’accueil à différentes largeurs. Aucun fichier du site n’a été modifié. Les points ci-dessous distinguent les constats observés des actions recommandées. Les informations de contact et les obligations légales doivent être confirmées par le propriétaire ; ce document n’est pas un avis juridique.
+Revue des pages, scripts et styles du site vitrine et des cinq outils, contrôle navigateur des 12 pages à sept largeurs (320 à 1024 px), vérification des liens/ancres/fichiers locaux et tests fonctionnels simples des outils. Les constats distinguent ce qui a été corrigé de ce qui reste à faire. Les informations de contact, les biographies et les obligations légales doivent être confirmées par le propriétaire.
 
 ## Priorités — du plus urgent au moins urgent
 
@@ -18,20 +47,16 @@ Revue des pages, scripts et styles du site vitrine et de quelques outils, plus c
 
 #### 1. Fiabiliser le contact : c’est le principal risque pour les demandes entrantes
 
-**Constats :** le numéro WhatsApp contient un espace final, alors que le commentaire de configuration précise qu’il ne doit contenir ni espace ni séparateur (Espace retire). Le formulaire ouvre un brouillon WhatsApp et affiche ensuite une confirmation sans vérifier si la fenêtre a été bloquée ; l’utilisateur doit encore envoyer lui-même le message (propose moi une solution ici). Les quatre réseaux sociaux utilisent `Elikya-TECH` au lieu d’URL de profil complètes (en attendant les urls correctes ajoutez-y l'url de github: "https://github.com/elikyatech-DevTeam/" (comme d'habitude cette infos ne sera pas code dans le html directement mais plutot dans le fichier destine:app.js), et change les noms des reseau sociaux ils apparaitrons en infos-bulles lorsque l'utilisateur survollera les icones en couleurs grises des ces reseaux sociaux, ce derniers (icones) lors du survoles changerons dynamiquement du couleur grise vers leur couleurs officielles de ces icones, github y compris, et si un visiteur clique ou survolle (choisie le choix le plus pertinent et justifie toi) sur une icone et que le lien n'est pas encore dispo, on peut lui afficher un petit message lien indisponible,...). Voir [app.js — configuration et liens](PROJET%20ELIKYA/ELIKYA/app.js#L1-L18), [app.js — rendu des contacts](PROJET%20ELIKYA/ELIKYA/app.js#L72-L101) et [app.js — formulaire](PROJET%20ELIKYA/ELIKYA/app.js#L109-L137).
+**Constats initiaux — corrigés :** le numéro WhatsApp est normalisé avant usage, le courriel et le téléphone sont cliquables, les réseaux sans URL restent signalés comme indisponibles, et le formulaire ouvre le chat ELIKYA avec un brouillon à vérifier/envoyer. Le honeypot filtre les soumissions qui le remplissent, mais ne bloque pas à lui seul les robots ciblés. Voir [configuration des liens](PROJET%20ELIKYA/ELIKYA/app.js#L1-L24), [formulaire](PROJET%20ELIKYA/ELIKYA/app.js#L165-L245) et [page Contact](PROJET%20ELIKYA/ELIKYA/pages/contact.html#L10-L24).
 
 **À faire :**
-- Confirmer le numéro, le normaliser en chiffres au format international et tester chaque lien WhatsApp sur téléphone et ordinateur.
-- Renseigner les URL sociales officielles et vérifier qu’elles ouvrent le bon profil ; à défaut, ne pas afficher ces liens.
-- Rendre téléphone et e-mail directement actionnables (fait-le: `tel:` et `mailto:`) avec le meme donnees livree par app.js ne coder aucune info directement dans index.html,. et aussidans ce meme formulaire on doit avoir pour le champ numero de la personne qui veut nous contacter, un partie qui va proposer les codes par pays depuis le +1 jusqu'au dernier (+1 pour les usa,...) dans une liste deroulante intelligente  integrant une barre de recherche lorsqu'elle est deroule pour permettre a un client de rechercher directement son pays
-- Garder un retour honnête : « message préparé, vérifiez puis envoyez-le », et prévoir une solution si l’ouverture de WhatsApp est bloquée.
-- Tester le formulaire de bout en bout avec champs valides, champs invalides, WhatsApp installé ou non, et fenêtres surgissantes bloquées.
-- on peut integrer un mecanisme de traduction automatique du site par google sur la vitrine elle sera representer par un petite section apres le bouton faire un devis en haut a droite, et elle affichera la langue par defaut par l'icone du drapeau de ce pays et a cote le code en bref ex: "FR", et puis vient le boutonpour derouler et selectionner une langue parmis les dix langues le plus parlees au monde (integrant le swahili, le lingala, le francais (par defaut), l'anglais, puis les autres); cette section sera reproduit dans le pied de la page et la on aura carrement le mot "Langue" puis la langue par defaut, et le menu deroulant de langue, cette section doit etre comme une nouvelle rubrique dans le pied de page apres "Contact"
-- fait tout ce que je dis ici (depuis le debut de ce fichier jusqu'ici (lignes 1-30)), teste et fait moi un message de commit claire, conscis et en francais, puis envoyer sur github sur ma branche de travail, on continuera le reste de tes recommandatiosn apres
+- Faire confirmer par l’équipe le numéro et les profils officiels ; remplacer les URL sociales vides lorsqu’elles seront validées.
+- Tester sur de vrais appareils l’ouverture et l’envoi final WhatsApp, y compris le cas où les fenêtres surgissantes sont bloquées.
+- Faire confirmer l’éligibilité du site commercial au widget gratuit Google Website Translator avant publication.
 
 #### 2. Retirer les textes provisoires et finaliser les informations de confiance
 
-**Constats :** la page À propos contient encore des formulations provisoires, des fautes et une biographie de Vianney indiquée « à compléter ». Les mentions légales indiquent notamment une adresse générique (« DRC »), un contact générique et un hébergeur à compléter. La politique de confidentialité se présente elle-même comme un modèle à personnaliser. Le `main` récent a amélioré les profils de l’équipe et ajouté des portfolios, mais les informations restent incomplètes ; les noms, rôles et données légales doivent être confirmés par les responsables. Voir [À propos](PROJET%20ELIKYA/ELIKYA/pages/apropos.html#L8-L20), [mentions légales](PROJET%20ELIKYA/ELIKYA/pages/mentions-legales.html#L1) et [confidentialité](PROJET%20ELIKYA/ELIKYA/pages/confidentialite.html#L1).
+**Constats :** la page À propos contient encore des formulations provisoires et une biographie de Vianney indiquée « à compléter » ; les textes du fondateur comportent également des fautes et restent génériques. La biographie de Ben a été adaptée, mais les biographies restantes, les rôles et les données de l’équipe doivent être confirmés par les responsables. Les mentions légales indiquent notamment une adresse générique (« DRC »), un contact générique et un hébergeur à compléter. Voir [À propos](PROJET%20ELIKYA/ELIKYA/pages/apropos.html#L8-L20), [mentions légales](PROJET%20ELIKYA/ELIKYA/pages/mentions-legales.html#L1) et [confidentialité](PROJET%20ELIKYA/ELIKYA/pages/confidentialite.html#L1).
 
 **À faire :**
 - Remplacer les textes provisoires par une présentation courte, relue et factuelle ; n’afficher que des personnes et rôles confirmés.
@@ -51,12 +76,10 @@ Revue des pages, scripts et styles du site vitrine et de quelques outils, plus c
 
 #### 4. Corriger le débordement horizontal sur les largeurs intermédiaires et mobiles
 
-**Constat vérifié dans le navigateur sur le code désormais présent dans `feature/Ben_contributions` :** la page d’accueil dépasse le viewport de 19 px à 320 px de large, 38 px à 768 px et 34 px à 785 px ; à 360 px elle tient (359 px de largeur de document). Les éléments qui dépassent sont les orbites décoratives de l’illustration principale. Voir [styles du hero et des orbites](PROJET%20ELIKYA/ELIKYA/style.css#L3-L5) et [breakpoints responsive](PROJET%20ELIKYA/ELIKYA/style.css#L15-L17).
+**Constat initial — corrigé et retesté :** les orbites décoratives du hero, les portraits et la grille de l’équipe provoquaient du débordement ; les éléments décoratifs sont contenus et les images/cartes sont maintenant adaptatives. Les 12 pages ont été retestées à 320, 360, 390, 768, 785, 980 et 1024 px sans débordement horizontal. Voir [styles responsive](PROJET%20ELIKYA/ELIKYA/style.css#L82-L86).
 
 **À faire :**
-- Empêcher uniquement les décorations non interactives de créer une largeur de page supplémentaire, ou adapter leurs dimensions aux conteneurs.
-- Ne pas masquer globalement le problème avec `overflow-x: hidden` sans vérifier qu’aucun texte, bouton ou contrôle utile n’est rogné.
-- Vérifier les largeurs 320, 360, 390, 720, 768, 785, 980 et 1024 px, avec zoom navigateur à 200 %.
+- Compléter le contrôle responsive avec zoom à 200 %, clavier et appareils réels, pour confirmer qu’aucun contenu utile n’est rogné.
 
 ### P1 — Fort impact sur la compréhension, la conversion et la confiance
 
@@ -73,13 +96,13 @@ Revue des pages, scripts et styles du site vitrine et de quelques outils, plus c
 
 #### 6. Réduire les frictions de la page Contact
 
-**Constats :** les coordonnées apparaissent comme du texte plutôt que comme des actions directes. Le texte indique qu’elles seront configurées alors que plusieurs valeurs sont renseignées dans le script. Le formulaire ne transmet rien à un serveur : il prépare un message dans WhatsApp ou l’application e-mail. Voir [page Contact](PROJET%20ELIKYA/ELIKYA/pages/contact.html#L5-L24) et [traitement du formulaire](PROJET%20ELIKYA/ELIKYA/app.js#L109-L137).
+**Constats initiaux — en grande partie corrigés :** téléphone, e-mail et WhatsApp sont des liens actionnables ; le sélecteur pays/indicatif dispose d’une recherche ; l’Objet et le téléphone partagent une rangée et leurs champs sont alignés sur bureau/tablette (empilés en mobile). Le formulaire prépare un message, mais son envoi reste confirmé par l’utilisateur dans WhatsApp ou son application e-mail. Voir [page Contact](PROJET%20ELIKYA/ELIKYA/pages/contact.html#L10-L24) et [traitement du formulaire](PROJET%20ELIKYA/ELIKYA/app.js#L165-L245).
 
-**À faire :** expliquer clairement le mode d’envoi avant la saisie, ce qui sera inclus dans le message et que l’utilisateur doit encore l’envoyer. Proposer WhatsApp, téléphone et e-mail comme choix directs ; ne pas afficher un succès trompeur si l’action n’a pas abouti. Réduire les champs au minimum nécessaire et conserver les erreurs près des champs concernés.
+**À faire :** envisager un backend seulement si les demandes doivent être conservées ou suivies. Aujourd’hui, le message est préparé côté navigateur et transmis uniquement après validation dans WhatsApp ou l’application e-mail ; tester ce parcours sur un téléphone réel.
 
 #### 7. Donner une information honnête et utile sur les données personnelles
 
-**Constats :** la page Confidentialité parle du site vitrine, mais ne décrit pas les données conservées par les outils. CV, CARTE, FACTURE et QR utilisent notamment le stockage du navigateur (`localStorage`) ; FACTURE peut conserver des coordonnées de clients et informations financières. Ces données ne constituent pas une sauvegarde chiffrée et peuvent rester accessibles à une personne utilisant le même profil de navigateur. L’export PDF de CV peut aussi charger html2pdf.js depuis un CDN externe quand la copie locale est absente. Voir [politique actuelle](PROJET%20ELIKYA/ELIKYA/pages/confidentialite.html#L1), [stockage FACTURE](PROJET%20ELIKYA/ELIKYA/tools/facture/app.js#L1-L10), [stockage CV](PROJET%20ELIKYA/ELIKYA/tools/cv/app.js#L50-L55), [chargement de la bibliothèque PDF](PROJET%20ELIKYA/ELIKYA/tools/cv/app.js#L191-L200), [historique QR](PROJET%20ELIKYA/ELIKYA/tools/qr/app.js#L420-L435) et [stockage CARTE](PROJET%20ELIKYA/ELIKYA/tools/carte/app.js#L191-L199).
+**Constats :** la politique a été complétée pour décrire le chargement du widget de traduction et le sélecteur téléphonique tiers, mais elle ne documente pas encore chaque outil. CV, CARTE, FACTURE et QR utilisent notamment le stockage du navigateur (`localStorage`) ; FACTURE peut conserver des coordonnées de clients et informations financières. Ce stockage n’est pas une sauvegarde chiffrée ; l’import FACTURE mérite aussi une validation stricte de chaque champ avant rendu. Voir [politique actuelle](PROJET%20ELIKYA/ELIKYA/pages/confidentialite.html#L14-L28), [stockage FACTURE](PROJET%20ELIKYA/ELIKYA/tools/facture/app.js#L1-L10), [stockage CV](PROJET%20ELIKYA/ELIKYA/tools/cv/app.js#L50-L55), [historique QR](PROJET%20ELIKYA/ELIKYA/tools/qr/app.js#L420-L435) et [stockage CARTE](PROJET%20ELIKYA/ELIKYA/tools/carte/app.js#L191-L199).
 
 **À faire :** documenter outil par outil les catégories de données, leur emplacement, la durée ou les conditions de conservation, la suppression, l’export et les limites d’un appareil partagé. Avertir clairement avant la saisie de données financières ou personnelles. Vérifier également l’exactitude des affirmations de confidentialité et les dépendances externes utilisées.
 
@@ -119,13 +142,12 @@ Revue des pages, scripts et styles du site vitrine et de quelques outils, plus c
 
 ## Gains rapides, dans l’ordre
 
-1. Retirer l’espace final du numéro WhatsApp et tester le parcours réel.
-2. Remplacer les faux identifiants sociaux par les URL officielles, ou masquer les liens.
-3. Enlever les placeholders — notamment la présentation de Vianney — et corriger les textes et coordonnées de confiance.
-4. Aligner les statuts des outils avec leurs boutons et destinations réellement déployés.
-5. Corriger le débordement horizontal à 360 px et autour de 785 px.
-6. Rendre les coordonnées cliquables et expliquer le fonctionnement réel du formulaire.
-7. Publier une politique de confidentialité qui couvre aussi les applications locales.
+1. Confirmer les coordonnées et profils sociaux officiels, puis tester le contact sur des téléphones réels.
+2. Retirer les placeholders, relire la page À propos et finaliser les mentions légales.
+3. Aligner les statuts des outils avec leurs boutons et leur disponibilité réelle en production.
+4. Détailler les données locales de chaque outil et renforcer l’import JSON de FACTURE.
+5. Terminer l’audit d’accessibilité et tester avec zoom 200 %, clavier et lecteur d’écran.
+6. Vérifier l’éligibilité Google Website Translator pour le site commercial avant publication.
 
 ## Points forts à conserver
 
@@ -135,4 +157,4 @@ Revue des pages, scripts et styles du site vitrine et de quelques outils, plus c
 - Le menu mobile met à jour `aria-expanded`, et le site prend en compte `prefers-reduced-motion`.
 - Plusieurs outils indiquent que les données restent sur l’appareil ; FACTURE échappe déjà plusieurs champs rendus et gère les erreurs de stockage.
 
-**Conclusion :** la priorité est de supprimer les signaux de site inachevé et de rendre le contact fiable. Ensuite, clarifier ce qui est réellement disponible, améliorer la preuve de sérieux, corriger le débordement mobile/tablette et terminer l’harmonisation du logo. Les améliorations de sécurité et d’accessibilité doivent accompagner ces changements avant une promotion plus large. La branche de travail a maintenant été mise à jour localement depuis `main` ; les trois commits reçus ne sont pas encore poussés vers `origin/feature/Ben_contributions`. Le rapport reste non versionné.
+**Conclusion :** le contact, le responsive, l’histoire, la bio de Ben et les sélecteurs de langue ont reçu les corrections demandées. Restent prioritaires les informations légales et biographies provisoires, la cohérence de disponibilité des outils, la documentation des données locales, la validation de l’import FACTURE et l’accessibilité. Les changements de cette reprise restent locaux et non poussés.
