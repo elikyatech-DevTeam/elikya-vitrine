@@ -6,7 +6,7 @@
 <title>ELIKYA QR — Générateur de QR codes</title>
 <meta name="description" content="Générez, personnalisez et téléchargez vos QR codes simplement.">
 <meta name="theme-color" content="#09090F">
-<link rel="icon" href="assets/E_logo_04_dynamique.png" type="image/svg+xml">
+<link rel="icon" href="assets/E_logo_04_dynamique.png" type="image/png" sizes="595x595">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
     <img src="assets/E_logo_04_dynamique.png" alt="" width="40" height="40">
     <span class="brand-name">ELIKYA <b>QR</b></span>
   </a>
-  <a id="toolsLink" class="tools-link" href="#" hidden>Tous les outils ELIKYA</a>
+  <div class="site-return-links"><span class="tool-ready-badge">Prêt à l’emploi</span><a id="toolsLink" class="tools-link" href="../../pages/outils.html">Tous les outils</a><a class="tools-link" href="../../index.html">Retour au site ELIKYA</a></div>
 </header>
 
 <main>
@@ -89,6 +89,8 @@
 </main>
 
 <footer>© ELIKYA — La technologie au service de vos ambitions.</footer>
+<!-- Je charge le module partagé d’avis avant l’application pour qu’il puisse afficher son invitation dès l’ouverture. -->
+<script src="../../assets/js/outil-feedback.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ function toast(message){const t=$('toast');t.textContent=message;t.classList.add
 function num(id){const v=Number($(id).value);if($(id).value.trim()===''||!Number.isFinite(v))throw new Error('Veuillez saisir une valeur numérique valide.');return v;}
 function nonNegative(id){const v=num(id);if(v<0)throw new Error('La valeur doit être positive ou nulle.');return v;}
 function output(id,text){$(id).textContent=text;}
-function safeRun(fn,id){try{fn();}catch(e){output(id,'Erreur : '+e.message);}}
+function safeRun(fn,id){try{fn();window.ELIKYA_FEEDBACK?.completed('ELIKYA CALCUL');}catch(e){output(id,'Erreur : '+e.message);}}
 let currentPage='home', standardExpr='', sciExpr='', memory=0, lastResult=0;
 let history=JSON.parse(localStorage.getItem('elikya_history')||'[]');
 function saveHistory(expr,result,source='Calculatrice'){history.unshift({id:Date.now()+Math.random(),expr,result:String(result),source,date:new Date().toLocaleString('fr-FR')});history=history.slice(0,100);localStorage.setItem('elikya_history',JSON.stringify(history));renderHistory();}
@@ -84,7 +84,7 @@ function insertValue(which,value){if(which==='std')standardExpr+=value;else sciE
 function calcAction(which,action){
  let expr=which==='std'?standardExpr:sciExpr;
  if(action==='clear')expr='';else if(action==='delete')expr=expr.slice(0,-1);else if(action==='sign'){if(!expr)expr='-';else expr='-'+expr;}
- else if(action==='equals'){try{const result=evaluateExpression(expr,$('angleMode').value);lastResult=result;saveHistory(expr,fmt(result),which==='std'?'Standard':'Scientifique');expr=raw(result);toast('Calcul effectué.');}catch(e){toast(e.message);}}
+ else if(action==='equals'){try{const result=evaluateExpression(expr,$('angleMode').value);lastResult=result;saveHistory(expr,fmt(result),which==='std'?'Standard':'Scientifique');expr=raw(result);toast('Calcul effectué.');window.ELIKYA_FEEDBACK?.completed('ELIKYA CALCUL');}catch(e){toast(e.message);}}
  if(which==='std')standardExpr=expr;else sciExpr=expr;updateCalc(which);
 }
 ['standardKeys','scientificKeys'].forEach((id,idx)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const which=idx?'sci':'std';if(b.dataset.action)calcAction(which,b.dataset.action);else if(b.dataset.value!==undefined)insertValue(which,b.dataset.value);}));
