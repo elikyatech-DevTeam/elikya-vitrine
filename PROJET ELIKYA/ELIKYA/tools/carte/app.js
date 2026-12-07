@@ -107,14 +107,13 @@ function front(c,s,W,H,im){
  if(meta.length)txt(c,meta.join('   '),ax,H-90+s.oy*0,24,s.tc,s,{a:.8,mw,w:600});
 }
 function back(c,s,W,H,im){
- const F=s.f,T=TYPES[s.type],mw=W-120;
- if(T.bank){c.fillStyle='#000';c.fillRect(0,H*.1,W,H*.2);c.fillStyle='#fff';c.fillRect(60,H*.4,W*.6,70);txt(c,'SPÉCIMEN',80,H*.4+20,30,'#999',s,{al:'left',w:700});wrapT(c,F.back,60,H*.64,W*.8,s,22,.85);return;}
- if(im.l)fitImg(c,im.l,W/2-100,30,200,100);
- const x=(s.align==='center'?W/2:s.align==='right'?W-60:60)+s.ox;let y=H*.3+s.oy;
- y=txt(c,F.org,x,y,40,s.ac,s,{w:700,mw});
- const lim=s.qr?W-340:mw;
- [['phone','Tél.'],['email','E-mail'],['web','Web'],['addr','Adresse']].filter(r=>T.f.includes(r[0])&&F[r[0]]).forEach(([k,l])=>{y=txt(c,l+' : '+F[k],x,y+4,28,s.tc,s,{mw:lim});});
- wrapT(c,F.back,x,y+16,lim,s,22,.75);
+ const F=s.f,T=TYPES[s.type],layout=Object.assign({},s,{align:'left',ox:0,oy:0}),mw=W-120;
+ if(T.bank){c.fillStyle='#000';c.fillRect(0,H*.1,W,H*.2);c.fillStyle='#fff';c.fillRect(60,H*.4,W*.6,70);txt(c,'SPÉCIMEN',80,H*.4+20,30,'#999',layout,{al:'left',w:700});wrapT(c,F.back,60,H*.64,W*.8,layout,22,.85);return;}
+ if(im.l)fitImg(c,im.l,W-220,30,160,80);
+ const x=60,lim=s.qr?W-340:mw;let y=im.l?132:80;
+ y=txt(c,F.org,x,y,40,s.ac,layout,{al:'left',w:700,mw:lim});
+ [['phone','Tél.'],['email','E-mail'],['web','Web'],['addr','Adresse']].filter(r=>T.f.includes(r[0])&&F[r[0]]).forEach(([k,l])=>{y=txt(c,l+' : '+F[k],x,y+4,28,s.tc,layout,{al:'left',mw:lim});});
+ wrapT(c,F.back,x,y+16,lim,layout,22,.75);
  if(s.qr)qr(c,W-230,H-230,170,s.qrText||F.web||F.email);
 }
 function drawCard(cv,s,side,im){
@@ -221,7 +220,7 @@ function initGallery(){
  [6,5,3].forEach(i=>$('#homePrev').append(thumb(i)));
 }
 
-/* ---------- Retournement 3D ---------- */
+/* ---------- Sélection de la face affichée ---------- */
 function flip(on){$('#card').classList.toggle('flipped',on);$('#bF').classList.toggle('on',!on);$('#bB').classList.toggle('on',on);}
 
 /* ---------- Exportation ---------- */

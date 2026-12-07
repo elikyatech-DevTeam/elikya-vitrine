@@ -43,18 +43,11 @@ window.ELIKYA_FEEDBACK_WHATSAPP = ELIKYA_CONFIG.whatsapp;
     ["Contact", `${pageBase}contact.html`, "contact"]
   ];
   // Je garde cette liste comme source unique pour les deux menus et pour Google Translate.
-  // Je conserve les codes compatibles avec le widget et place les langues dans mon ordre de priorité.
+  // La vitrine propose uniquement ses trois langues de diffusion principales.
   const languages = [
     { code: "fr", label: "Français" },
-    { code: "ln", label: "Lingala" },
-    { code: "sw", label: "Swahili" },
     { code: "en", label: "Anglais" },
-    { code: "ar", label: "Arabe" },
-    { code: "pt", label: "Portugais" },
-    { code: "zh-CN", label: "Chinois mandarin" },
-    { code: "hi", label: "Hindi" },
-    { code: "es", label: "Espagnol" },
-    { code: "bn", label: "Bengali" }
+    { code: "ln", label: "Lingala" }
   ];
   const LANGUAGE_STORAGE_KEY = "elikya_site_language";
   const GOOGLE_TRANSLATE_CONTAINER_ID = "google_translate_element";

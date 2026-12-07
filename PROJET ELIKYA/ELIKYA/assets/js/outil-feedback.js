@@ -3,7 +3,6 @@
   const WHATSAPP_NUMBER = window.ELIKYA_FEEDBACK_WHATSAPP || "243987937181";
   const EMAIL_ADDRESS = window.ELIKYA_FEEDBACK_EMAIL || "elikyatech00@gmail.com";
   const toolName = (document.title.split("—")[0] || "Outil ELIKYA").trim();
-  let promptNode = null;
   let dialogNode = null;
   let launcherNode = null;
   let activeTool = toolName;
@@ -14,48 +13,29 @@
     .site-return-links{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-left:auto}
     .site-return-links a,.site-return-link{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px;border:1px solid #393347;border-radius:9px;background:#171522;color:#e5ddff;text-decoration:none;font:600 12px/1.3 system-ui,sans-serif;white-space:nowrap}
     .site-return-links a:hover,.site-return-link:hover{border-color:#8b5cf6;color:#fff}
+    body.light .site-return-links a,body.light .site-return-link,[data-theme="light"] .site-return-links a,[data-theme="light"] .site-return-link{border-color:#ddd4eb;background:#fff;color:#4c268e}
     .tool-ready-badge{display:inline-flex;padding:5px 9px;border:1px solid #8b5cf660;border-radius:999px;background:#8b5cf61a;color:#c4b5fd;font:700 11px/1.2 system-ui,sans-serif}
-    .feedback-prompt{position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:12px;width:min(470px,calc(100vw - 28px));padding:15px;border:1px solid #49366f;border-radius:16px;background:#171522;color:#fff;box-shadow:0 16px 45px #0009;font:14px/1.4 system-ui,sans-serif;animation:elikyaFeedbackIn .22s ease-out}
-    .feedback-prompt p{flex:1;margin:0;color:#e8e1f4}.feedback-prompt button,.feedback-dialog button{border:1px solid #8b5cf6;border-radius:9px;padding:9px 12px;background:#a78bfa;color:#100b1b;font:750 12px system-ui,sans-serif;cursor:pointer}
-    .feedback-prompt .feedback-continue,.feedback-dialog button.secondary{border-color:#393347;background:#171522;color:#ddd6ed}.feedback-prompt button:hover,.feedback-dialog button:hover{filter:brightness(1.12)}
-    .feedback-launcher{position:fixed;right:18px;bottom:18px;z-index:9997;border:1px solid #8b5cf6;border-radius:999px;padding:10px 15px;background:#a78bfa;color:#100b1b;box-shadow:0 12px 32px #0008;font:750 13px system-ui,sans-serif;cursor:pointer}
+    body.light .tool-ready-badge,[data-theme="light"] .tool-ready-badge{border-color:#c4b5fd;background:#f0eaff;color:#5b21b6}
+    .feedback-dialog button{border:1px solid #8b5cf6;border-radius:9px;padding:9px 12px;background:#a78bfa;color:#100b1b;font:750 12px system-ui,sans-serif;cursor:pointer}
+    .feedback-dialog button.secondary{border-color:#393347;background:#171522;color:#ddd6ed}.feedback-dialog button:hover{filter:brightness(1.12)}
+    .feedback-launcher{display:flex;width:max-content;max-width:100%;margin:16px 0 16px auto;border:1px solid #8b5cf6;border-radius:999px;padding:8px 12px;background:#a78bfa;color:#100b1b;box-shadow:0 8px 24px #0006;font:700 12px system-ui,sans-serif;cursor:pointer}
     .feedback-dialog{width:min(500px,calc(100vw - 28px));max-width:500px;max-height:min(90vh,760px);overflow:auto;border:1px solid #49366f;border-radius:18px;padding:0;background:#12111b;color:#fff;box-shadow:0 24px 70px #000b;font:14px/1.5 system-ui,sans-serif}
     .feedback-dialog::backdrop{background:#05040acc;backdrop-filter:blur(3px)}.feedback-dialog form{display:grid;gap:13px;padding:22px}.feedback-dialog h2{margin:0;font-size:1.35rem}.feedback-dialog p{margin:0;color:#c4c0cf}.feedback-dialog label{display:grid;gap:6px;color:#e4deef;font-weight:650}.feedback-dialog input[type=text],.feedback-dialog input[type=email],.feedback-dialog textarea{width:100%;border:1px solid #393347;border-radius:9px;padding:10px;background:#09090f;color:#fff;font:inherit}.feedback-dialog textarea{min-height:110px;resize:vertical}.feedback-stars{display:flex;align-items:center;gap:5px}.feedback-star{border:0!important;background:transparent!important;color:#6b6677!important;padding:2px!important;font-size:2rem!important;line-height:1;cursor:pointer}.feedback-star[aria-pressed=true],.feedback-star.is-highlighted{color:#facc15!important}.feedback-star:focus-visible{outline:2px solid #c4b5fd!important;outline-offset:3px}.feedback-rating-help,.feedback-rating-value{font-size:.82rem!important;color:#aaa4b8!important}.feedback-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:3px}.feedback-actions button{min-height:40px}.feedback-status{min-height:1.4em;color:#c4b5fd!important;font-size:.82rem}.feedback-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
     @keyframes elikyaFeedbackIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-    @media(max-width:600px){.site-return-links{gap:5px}.site-return-links a,.site-return-link{padding:6px 8px;font-size:11px}.feedback-prompt{right:10px;bottom:10px;gap:8px;padding:11px;flex-wrap:wrap}.feedback-prompt p{flex-basis:100%}.feedback-prompt button{flex:1}.feedback-launcher{right:10px;bottom:10px}.feedback-dialog form{padding:18px}.feedback-actions{display:grid;grid-template-columns:1fr}.feedback-actions button{width:100%}}
+    @media(max-width:600px){.site-return-links{gap:5px}.site-return-links a,.site-return-link{padding:6px 8px;font-size:11px}.feedback-launcher{margin:12px 0 12px auto;padding:8px 10px}.feedback-dialog form{padding:18px}.feedback-actions{display:grid;grid-template-columns:1fr}.feedback-actions button{width:100%}}
   `;
   document.head.append(styles);
 
-  function showPrompt() {
-    if (promptNode || dialogNode?.open) return;
-    promptNode = document.createElement("aside");
-    promptNode.className = "feedback-prompt";
-    promptNode.setAttribute("role", "region");
-    promptNode.setAttribute("aria-label", "Invitation à donner un avis");
-    const message = document.createElement("p");
-    message.textContent = "Votre avis est très important pour nous. Partagez votre expérience quand vous le souhaitez.";
-    const openButton = document.createElement("button");
-    openButton.type = "button";
-    openButton.textContent = "Donner votre avis";
-    openButton.addEventListener("click", () => openForm(toolName));
-    const continueButton = document.createElement("button");
-    continueButton.type = "button";
-    continueButton.className = "feedback-continue";
-    continueButton.textContent = "Continuer vers l’outil";
-    continueButton.addEventListener("click", showLauncher);
-    promptNode.append(message, openButton, continueButton);
-    document.body.append(promptNode);
-  }
-
   function showLauncher() {
-    promptNode?.remove();
     if (document.body.dataset.page === "realisations" || launcherNode) return;
     launcherNode = document.createElement("button");
     launcherNode.type = "button";
     launcherNode.className = "feedback-launcher";
     launcherNode.textContent = "Donner votre avis";
     launcherNode.addEventListener("click", () => openForm(toolName));
-    document.body.append(launcherNode);
+    const host = document.querySelector("main") || document.body;
+    const footer = host.querySelector("footer");
+    host.insertBefore(launcherNode, footer);
   }
 
   function buildDialog() {
@@ -141,7 +121,6 @@
   function openForm(context = toolName) {
     activeTool = String(context || toolName).slice(0, 100);
     if (!dialogNode) buildDialog();
-    promptNode?.remove();
     launcherNode?.remove();
     launcherNode = null;
     const form = dialogNode.querySelector("form");
@@ -199,8 +178,7 @@
     }
   }
 
-  // L’invitation apparaît dès l’ouverture de chaque outil, sans bloquer sa fonction principale.
-  if (document.body.dataset.page !== "realisations") requestAnimationFrame(showPrompt);
-  // Les anciennes hooks de fin d’action restent sans effet : l’invitation est maintenant proposée dès l’ouverture.
-  window.ELIKYA_FEEDBACK = { openForm, showPrompt, completed: () => {} };
+  // Le formulaire reste à la demande : un bouton compact remplace l’invitation intrusive.
+  if (document.body.dataset.page !== "realisations") requestAnimationFrame(showLauncher);
+  window.ELIKYA_FEEDBACK = { openForm, showPrompt: showLauncher, completed: () => {} };
 })();
