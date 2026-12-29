@@ -1,0 +1,5 @@
+# Fichiers du dossier assets à ne pas publier sur Cloudflare.
+# (Le dossier ne contient que le site statique ; ce fichier est une sécurité.)
+*.txt
+.git
+.gitignore

@@ -1,0 +1,12 @@
+{
+  // Configuration Cloudflare Workers — Static Assets pour la vitrine ELIKYA.
+  // Documentation : https://developers.cloudflare.com/workers/static-assets/
+  "name": "elikya-vitrine",
+  "compatibility_date": "2026-12-29",
+  "assets": {
+    // Seul le dossier du site statique est publié : index.html, pages/, tools/, assets/, style.css et app.js.
+    "directory": "./PROJET ELIKYA/ELIKYA",
+    // Chaque sous-dossier possède son propre index.html (pages/, tools/...).
+    "html_handling": "auto-trailing-slash"
+  }
+}

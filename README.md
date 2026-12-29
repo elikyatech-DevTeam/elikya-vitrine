@@ -8,6 +8,7 @@ Ce dépôt contient le site vitrine ELIKYA et cinq outils web autonomes : **ELIK
 
 - [Structure du dépôt](#structure-du-dépôt)
 - [Ouvrir et tester le site](#ouvrir-et-tester-le-site)
+- [Publier gratuitement sur Cloudflare](#publier-gratuitement-sur-cloudflare-workers--static-assets)
 - [Configuration](#configuration)
 - [Services externes](#services-externes)
 - [Données locales](#données-locales)
@@ -26,15 +27,46 @@ Ce dépôt contient le site vitrine ELIKYA et cinq outils web autonomes : **ELIK
 | [PROJET ELIKYA/ELIKYA/assets/](PROJET%20ELIKYA/ELIKYA/assets/) | Logos, images et scripts partagés |
 | [PROJET ELIKYA/ELIKYA/tools/](PROJET%20ELIKYA/ELIKYA/tools/) | Les cinq applications autonomes, prêtes à l’emploi |
 | [PROJET ELIKYA/ELIKYA_TOOLS/](PROJET%20ELIKYA/ELIKYA_TOOLS/) | Guides et dossiers de distribution des outils |
+| [wrangler.jsonc](wrangler.jsonc) | Configuration Cloudflare Workers Static Assets |
 
 ## Ouvrir et tester le site
 
 1. Ouvrez le dossier du dépôt dans Visual Studio Code.
 2. Pour un test local, ouvrez `PROJET ELIKYA/ELIKYA/index.html` dans un navigateur, ou servez le dossier `PROJET ELIKYA/ELIKYA/` avec l’extension Live Server.
 3. Testez les pages de `PROJET ELIKYA/ELIKYA/pages/` et ouvrez chaque outil depuis la page **Nos outils**.
-4. Pour publier la vitrine, téléversez le contenu de `PROJET ELIKYA/ELIKYA/` en conservant l’arborescence relative des fichiers.
+4. Pour prévisualiser le site tel qu’il sera servi par Cloudflare en local :
+
+   ```powershell
+   npx wrangler dev
+   ```
+
+   Puis ouvrez l’adresse affichée (par défaut `http://localhost:8787`).
 
 Chaque outil possède ses propres fichiers `index.html`, `style.css` et `app.js`. Il peut être ouvert directement ou depuis la page **Nos outils**. Leur disponibilité a été vérifiée localement ; vérifiez aussi les destinations sur l’hébergement avant de communiquer des liens de production.
+
+## Publier gratuitement sur Cloudflare (Workers + Static Assets)
+
+Le dépôt est prêt pour **Cloudflare Workers avec Static Assets** : le plan gratuit sert les fichiers statiques sans limite de requêtes facturées. La configuration se trouve dans [wrangler.jsonc](wrangler.jsonc) :
+
+- `name` : `elikya-vitrine` (donne l’adresse `https://elikya-vitrine.<votre-sous-domaine>.workers.dev`) ;
+- `assets.directory` : `./PROJET ELIKYA/ELIKYA` — seul le contenu du site est publié, pas le README ni les fichiers de configuration ;
+- `html_handling` : `auto-trailing-slash` pour répondre à `/pages/contact.html` comme à `/pages/contact` et `/tools/qr/`.
+
+Le fichier `.assetsignore` placé dans `PROJET ELIKYA/ELIKYA/` évite de publier des fichiers non utiles.
+
+### Première publication depuis le tableau de bord
+
+1. Connectez-vous sur [dash.cloudflare.com](https://dash.cloudflare.com) puis ouvrez **Workers & Pages**.
+2. Cliquez sur **Create application** → **Import a repository**.
+3. Autorisez Cloudflare à accéder au compte GitHub `elikyatech-DevTeam` et sélectionnez le dépôt **elikya-vitrine**.
+4. Laissez la **commande de build vide** (site HTML/CSS/JS sans étape de build) et gardez la commande de déploiement `npx wrangler deploy`.
+5. Cliquez sur **Save and Deploy**.
+
+Le site sera accessible à l’adresse `https://elikya-vitrine.<votre-sous-domaine>.workers.dev`.
+
+### Mises à jour automatiques
+
+Une fois le dépôt connecté, chaque `git push` sur la branche configurée (par défaut `main`) relance un build et met le site à jour automatiquement. Un nom de domaine personnel peut être ajouté ensuite dans les réglages du Worker.
 
 ## Configuration
 

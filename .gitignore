@@ -1,2 +1,4 @@
 # Document local de recommandations — ne jamais l’inclure dans les commits.
 /RECOMMANDATIONS_ELIKYA.md
+# Dossier local généré par Wrangler (ne pas versionner).
+/.wrangler/
